@@ -1,8 +1,10 @@
-﻿import type {
-  ButtonHTMLAttributes,
-  InputHTMLAttributes,
-  ReactNode,
-  SelectHTMLAttributes,
+﻿import {
+  useState,
+  type ButtonHTMLAttributes,
+  type HTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
 } from "react";
 
 type ButtonVariant = "primary" | "ghost";
@@ -90,4 +92,156 @@ export function Surface({
   children: ReactNode;
 }) {
   return <Tag className={className}>{children}</Tag>;
+}
+
+export type AlertVariant =
+  "default" | "info" | "success" | "warning" | "destructive";
+
+const ALERT_ICON: Record<AlertVariant, string> = {
+  default: "i-info",
+  info: "i-info",
+  success: "i-check",
+  warning: "i-warning",
+  destructive: "i-warning",
+};
+
+export function Alert({
+  variant = "default",
+  open,
+  defaultOpen = true,
+  onOpenChange,
+  className = "",
+  children,
+  role,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & {
+  variant?: AlertVariant;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}) {
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const isOpen = open ?? internalOpen;
+  if (!isOpen) return null;
+  const resolvedRole =
+    role ??
+    (variant === "warning" || variant === "destructive" ? "alert" : "status");
+  return (
+    <div
+      {...props}
+      role={resolvedRole}
+      data-slot="alert"
+      data-variant={variant}
+      className={`ui-alert ui-alert--${variant} ${className}`.trim()}
+    >
+      <div className="ui-alert-row">{children}</div>
+      <button
+        type="button"
+        className="ui-alert-close icon-button"
+        aria-label="Dismiss alert"
+        onClick={() => {
+          if (open === undefined) setInternalOpen(false);
+          onOpenChange?.(false);
+        }}
+      >
+        <Icon name="i-close" />
+      </button>
+    </div>
+  );
+}
+
+export function AlertIcon({
+  name,
+  className = "",
+}: {
+  name?: string;
+  className?: string;
+}) {
+  return (
+    <span
+      data-slot="alert-icon"
+      className={`ui-alert-icon ${className}`.trim()}
+      aria-hidden="true"
+    >
+      <Icon name={name ?? "i-info"} />
+    </span>
+  );
+}
+
+export function AlertAutoIcon({
+  variant = "default",
+}: {
+  variant?: AlertVariant;
+}) {
+  return <AlertIcon name={ALERT_ICON[variant]} />;
+}
+
+export function AlertContent({
+  className = "",
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      {...props}
+      data-slot="alert-content"
+      className={`ui-alert-content ${className}`.trim()}
+    />
+  );
+}
+
+export function AlertTitle({
+  className = "",
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      {...props}
+      data-slot="alert-title"
+      className={`ui-alert-title ${className}`.trim()}
+    />
+  );
+}
+
+export function AlertDescription({
+  className = "",
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      {...props}
+      data-slot="alert-description"
+      className={`ui-alert-description ${className}`.trim()}
+    />
+  );
+}
+
+export function AlertAction({
+  className = "",
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      {...props}
+      data-slot="alert-action"
+      className={`ui-alert-action ${className}`.trim()}
+    />
+  );
+}
+
+export function AlertClose({
+  className = "",
+  onClick,
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      type="button"
+      aria-label="Dismiss alert"
+      {...props}
+      className={`ui-alert-close icon-button ${className}`.trim()}
+      onClick={onClick}
+    >
+      <Icon name="i-close" />
+    </button>
+  );
 }
