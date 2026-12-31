@@ -1,4 +1,4 @@
-import { useReducer, useState } from "react";
+﻿import { useReducer, useState } from "react";
 import { getCurrentUser } from "../../shared/auth/session.ts";
 import { tgSelection } from "../../shared/telegram/mini-app.ts";
 import { EmptyState, PokemonGrid } from "../../entities/character/ui/cards.tsx";
@@ -11,7 +11,7 @@ import {
   typeBadges,
   typeLabel,
 } from "../../entities/pokemon/model/pokemon-meta.tsx";
-import { Button } from "../../shared/ui/primitives.tsx";
+import { Button, Select, TextInput } from "../../shared/ui/primitives.tsx";
 
 export function MyPokemonPage({ context }: { context?: any }) {
   const [search, setSearch] = useState("");
@@ -157,7 +157,7 @@ export function MyPokemonPage({ context }: { context?: any }) {
             <p className="text-meta">
               #{formatDex(active.dex)}
               {active.types?.length
-                ? ` · ${active.types.map(typeLabel).join(" / ")}`
+                ? ` Â· ${active.types.map(typeLabel).join(" / ")}`
                 : ""}
             </p>
             <div className="poke-types">{typeBadges(active.types)}</div>
@@ -188,7 +188,7 @@ export function MyPokemonPage({ context }: { context?: any }) {
           <label className="visually-hidden" htmlFor="mypokemon-search">
             Search owned Pokemon
           </label>
-          <input
+          <TextInput
             id="mypokemon-search"
             type="search"
             placeholder="Search owned Pokemon..."
@@ -200,7 +200,7 @@ export function MyPokemonPage({ context }: { context?: any }) {
         </div>
         <label className="poke-sort">
           <span>Sort</span>
-          <select
+          <Select
             data-field="sort"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
@@ -208,7 +208,7 @@ export function MyPokemonPage({ context }: { context?: any }) {
             <option value="dex">Dex number</option>
             <option value="level">Highest level</option>
             <option value="name">Name</option>
-          </select>
+          </Select>
         </label>
       </div>
 

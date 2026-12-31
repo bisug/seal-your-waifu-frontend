@@ -1,4 +1,4 @@
-import {
+﻿import {
   cloneElement,
   createContext,
   isValidElement,
@@ -109,13 +109,14 @@ export function CenterMorphModalContent({
   showCloseButton?: boolean;
 }) {
   const ctx = useModal("CenterMorphModalContent");
+  const { open, setOpen } = ctx;
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!ctx.open) return;
+    if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (dismissible && e.key === "Escape") ctx.setOpen(false);
+      if (dismissible && e.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
@@ -125,8 +126,8 @@ export function CenterMorphModalContent({
       document.body.style.overflow = prevOverflow;
       prev?.focus?.();
     };
-  }, [ctx.open, dismissible]);
-  if (!ctx.open) return null;
+  }, [open, dismissible, setOpen]);
+  if (!open) return null;
   return createPortal(
     <div className="ui-modal-root" role="presentation">
       <button
