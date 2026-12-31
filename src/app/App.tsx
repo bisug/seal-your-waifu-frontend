@@ -38,7 +38,6 @@ import {
   tgSelection,
 } from "../shared/telegram/mini-app.ts";
 import { showAlert, showToast } from "../shared/ui/feedback.ts";
-import { LegacyPage } from "./LegacyPage.tsx";
 import {
   AuthRequired,
   Forbidden,
@@ -46,19 +45,19 @@ import {
   ServerError,
 } from "../features/system/errors.tsx";
 import { ProfilePage } from "../features/home/page.tsx";
-import { mountShop } from "../features/market/page.ts";
-import { mountGallery } from "../features/gallery/page.ts";
-import { mountPokedex } from "../features/pokedex/page.ts";
-import { mountMyPokemon } from "../features/my-pokemon/page.ts";
-import { mountQuests } from "../features/quests/page.ts";
-import { mountReferrals } from "../features/referrals/page.ts";
-import { mountAchievements } from "../features/achievements/page.ts";
-import { mountLeaderboard } from "../features/leaderboard/page.ts";
-import { mountHatchery } from "../features/hatchery/page.ts";
-import { mountUpload } from "../features/upload/page.ts";
-import { mountStaff } from "../features/staff/page.ts";
-import { mountTrading } from "../features/trading/page.ts";
-import { mountPass } from "../features/pass/page.ts";
+import { GalleryPage } from "../features/gallery/page.tsx";
+import { MarketPage } from "../features/market/page.tsx";
+import { PokedexPage } from "../features/pokedex/page.tsx";
+import { MyPokemonPage } from "../features/my-pokemon/page.tsx";
+import { HatcheryPage } from "../features/hatchery/page.tsx";
+import { QuestsPage } from "../features/quests/page.tsx";
+import { ReferralsPage } from "../features/referrals/page.tsx";
+import { AchievementsPage } from "../features/achievements/page.tsx";
+import { LeaderboardPage } from "../features/leaderboard/page.tsx";
+import { UploadPage } from "../features/upload/page.tsx";
+import { StaffPage } from "../features/staff/page.tsx";
+import { TradingPage } from "../features/trading/page.tsx";
+import { PassPage } from "../features/pass/page.tsx";
 
 const closedByAny = { closedby: "any" } as Record<string, string>;
 
@@ -134,25 +133,6 @@ const DRAWER_GROUPS = [
     ] as const,
   },
 ];
-
-type PageHandle = { unmount?: () => void };
-type MountFn = (root: HTMLElement, context: unknown) => PageHandle | void;
-
-const MOUNTS: Record<string, MountFn> = {
-  incubation: mountHatchery as MountFn,
-  shop: mountShop as MountFn,
-  gallery: mountGallery as MountFn,
-  pokedex: mountPokedex as MountFn,
-  mypokemon: mountMyPokemon as MountFn,
-  quests: mountQuests as MountFn,
-  referrals: mountReferrals as MountFn,
-  achievements: mountAchievements as MountFn,
-  leaderboard: mountLeaderboard as MountFn,
-  upload: mountUpload as MountFn,
-  staff: mountStaff as MountFn,
-  trading: mountTrading as MountFn,
-  pass: mountPass as MountFn,
-};
 
 export default function App() {
   const [route, setRoute] = useState(
@@ -352,17 +332,44 @@ export default function App() {
           onBack={() => globalThis.history?.back?.()}
         />
       );
-    if (route.tab === "profile")
-      return <ProfilePage user={user} onNavigate={go} />;
-    const mount = MOUNTS[route.tab];
-    if (!mount)
-      return (
-        <NotFound
-          onHome={() => go("profile")}
-          onBack={() => globalThis.history?.back?.()}
-        />
-      );
-    return <LegacyPage key={route.tab} mount={mount} context={context} />;
+
+    switch (route.tab) {
+      case "profile":
+        return <ProfilePage user={user} onNavigate={go} />;
+      case "gallery":
+        return <GalleryPage />;
+      case "shop":
+        return <MarketPage context={context} />;
+      case "incubation":
+        return <HatcheryPage context={context} />;
+      case "pokedex":
+        return <PokedexPage />;
+      case "mypokemon":
+        return <MyPokemonPage context={context} />;
+      case "quests":
+        return <QuestsPage />;
+      case "referrals":
+        return <ReferralsPage context={context} />;
+      case "achievements":
+        return <AchievementsPage />;
+      case "leaderboard":
+        return <LeaderboardPage context={context} />;
+      case "upload":
+        return <UploadPage context={context} />;
+      case "staff":
+        return <StaffPage />;
+      case "trading":
+        return <TradingPage context={context} />;
+      case "pass":
+        return <PassPage context={context} />;
+      default:
+        return (
+          <NotFound
+            onHome={() => go("profile")}
+            onBack={() => globalThis.history?.back?.()}
+          />
+        );
+    }
   })();
 
   return (

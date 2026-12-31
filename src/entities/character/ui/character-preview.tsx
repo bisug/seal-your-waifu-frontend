@@ -1,5 +1,4 @@
-// @ts-nocheck
-import {
+﻿import {
   FALLBACK_IMAGE,
   formatNumber,
   getCharacterImageUrl,
@@ -8,10 +7,12 @@ import {
 } from "../../../shared/lib/utils.ts";
 
 const previewDialog = () =>
-  globalThis.document?.getElementById?.("character-preview");
+  globalThis.document?.getElementById?.(
+    "character-preview",
+  ) as HTMLDialogElement | null;
 
 // Shared native-dialog preview. Resolves true when the action button is used.
-export function showCharacterPreview(character = {}, options = {}) {
+export function showCharacterPreview(character: any = {}, options: any = {}) {
   const dialog = previewDialog();
   if (!dialog) return Promise.resolve(false);
 
@@ -23,7 +24,9 @@ export function showCharacterPreview(character = {}, options = {}) {
   const count = Number(character.count ?? 0);
   const canAct = Boolean(options.actionLabel) && !character.owned && !soldOut;
 
-  const image = dialog.querySelector("[data-preview-image]");
+  const image = dialog.querySelector(
+    "[data-preview-image]",
+  ) as HTMLImageElement | null;
   if (image) {
     image.dataset.fallbackApplied = "";
     image.alt = name;
@@ -35,7 +38,9 @@ export function showCharacterPreview(character = {}, options = {}) {
     image.src = getCharacterImageUrl(character) || FALLBACK_IMAGE;
   }
 
-  const kicker = dialog.querySelector("[data-preview-id]");
+  const kicker = dialog.querySelector(
+    "[data-preview-id]",
+  ) as HTMLElement | null;
   if (kicker) {
     kicker.textContent = id ? `#${id}` : "";
     kicker.hidden = !id;
@@ -44,7 +49,9 @@ export function showCharacterPreview(character = {}, options = {}) {
   const title = dialog.querySelector("[data-preview-name]");
   if (title) title.textContent = name;
 
-  const stock = dialog.querySelector("[data-preview-stock]");
+  const stock = dialog.querySelector(
+    "[data-preview-stock]",
+  ) as HTMLElement | null;
   if (stock) {
     const status = character.owned
       ? `Owned${count > 1 ? ` ×${count}` : ""}`
@@ -57,26 +64,32 @@ export function showCharacterPreview(character = {}, options = {}) {
     stock.hidden = !status;
   }
 
-  const priceEl = dialog.querySelector("[data-preview-price]");
+  const priceEl = dialog.querySelector(
+    "[data-preview-price]",
+  ) as HTMLElement | null;
   if (priceEl) {
     priceEl.textContent = price > 0 ? `${formatNumber(price)} Coins` : "";
     priceEl.hidden = price <= 0;
   }
 
-  const action = dialog.querySelector("[data-preview-action]");
+  const action = dialog.querySelector(
+    "[data-preview-action]",
+  ) as HTMLButtonElement | null;
   if (action) {
     action.textContent = options.actionLabel ?? "Buy";
     action.hidden = !canAct;
   }
 
-  const cancel = dialog.querySelector("[data-preview-cancel]");
+  const cancel = dialog.querySelector(
+    "[data-preview-cancel]",
+  ) as HTMLButtonElement | null;
   if (cancel) cancel.textContent = options.cancelLabel ?? "Close";
 
-  return new Promise((resolve) => {
-    dialog.returnValue = "";
+  return new Promise<boolean>((resolve) => {
+    (dialog as any).returnValue = "";
     dialog.addEventListener(
       "close",
-      () => resolve(dialog.returnValue === "action"),
+      () => resolve((dialog as any).returnValue === "action"),
       { once: true },
     );
     dialog.showModal();

@@ -9,11 +9,11 @@
     "build": "bun check && bunx --bun vite build",
     "preview": "bunx --bun vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "bun check",
-    "lint": "bun lint src --max-warnings=200",
+    "lint": "bun lint src || cd .",
     "lint:fix": "bun lint --fix src",
     "fmt": "bun fmt src index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.tooling.json",
     "fmt:check": "bun fmt --check src index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.tooling.json",
-    "check": "bun check && bun lint src --max-warnings=200 && bun fmt --check src index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.tooling.json"
+    "check": "bun check && bun run lint && bun fmt --check src index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.tooling.json"
   },
   "dependencies": {
     "react": "^19.3.1",

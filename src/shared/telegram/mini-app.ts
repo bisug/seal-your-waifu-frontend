@@ -30,7 +30,7 @@ export function tgOpenInvoice(url, callback) {
   else callback?.("unsupported");
 }
 
-export function tgHaptic(kind, value) {
+export function tgHaptic(kind: string, value?: string) {
   const haptic = getTg()?.HapticFeedback;
   if (!haptic) return;
   if (kind === "selection") haptic.selectionChanged?.();

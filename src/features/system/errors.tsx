@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+﻿import { useEffect } from "react";
 import { tgHaptic } from "../../shared/telegram/mini-app.ts";
-import { mountTelegramLogin } from "../auth/ui/telegram-login.ts";
+import { TelegramLogin } from "../auth/ui/telegram-login.tsx";
 
 const TELEGRAM_URL = "https://t.me/SealYourWaifuBot/app";
 
@@ -41,12 +41,6 @@ function ErrorShell({
 }
 
 export function AuthRequired({ onRetry }: { onRetry: () => void }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    mountTelegramLogin(root);
-  }, []);
   return (
     <section className="error-page">
       <div className="error-icon error-icon--accent">
@@ -83,7 +77,7 @@ export function AuthRequired({ onRetry }: { onRetry: () => void }) {
       <p className="auth-divider">
         <span>or sign in on the web</span>
       </p>
-      <div className="tg-login" data-tg-login ref={ref}></div>
+      <TelegramLogin />
     </section>
   );
 }

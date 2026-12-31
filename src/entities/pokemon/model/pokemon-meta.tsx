@@ -1,6 +1,4 @@
-// @ts-nocheck
-import { html, raw } from "../../../shared/lib/dom.ts";
-import {
+﻿import {
   cdnUrl,
   FALLBACK_IMAGE,
   getPokemonSpriteFallback,
@@ -25,9 +23,9 @@ export const POKEMON_TYPES = [
   "dark",
   "steel",
   "fairy",
-];
+] as const;
 
-const TYPE_LABELS = {
+const TYPE_LABELS: Record<string, string> = {
   normal: "Normal",
   fire: "Fire",
   water: "Water",
@@ -48,7 +46,7 @@ const TYPE_LABELS = {
   fairy: "Fairy",
 };
 
-export function typeLabel(type) {
+export function typeLabel(type: unknown) {
   const key = String(type ?? "").toLowerCase();
   return (
     TYPE_LABELS[key] ??
@@ -56,18 +54,21 @@ export function typeLabel(type) {
   );
 }
 
-export function formatDex(dex) {
+export function formatDex(dex: unknown) {
   const num = Number(dex);
   return Number.isFinite(num) && num > 0
     ? String(Math.trunc(num)).padStart(3, "0")
     : "???";
 }
 
-export function pokemonName(pokemon) {
+export function pokemonName(pokemon: any) {
   return pokemon?.name ?? `Pokemon #${pokemon?.dex ?? "?"}`;
 }
 
-export function pokemonSprite(pokemon, { shiny = false } = {}) {
+export function pokemonSprite(
+  pokemon: any,
+  { shiny = false }: { shiny?: boolean } = {},
+) {
   const url = shiny ? pokemon?.shiny_img : pokemon?.img;
   return (
     cdnUrl(url) ||
@@ -76,15 +77,13 @@ export function pokemonSprite(pokemon, { shiny = false } = {}) {
   );
 }
 
-export function typeBadges(types = []) {
-  return html`${raw(
-    (Array.isArray(types) ? types : [])
-      .map((type) => {
-        const key = String(type).toLowerCase();
-        return html`<span class="type-badge" data-type="${key}"
-          >${typeLabel(key)}</span
-        >`;
-      })
-      .join(""),
-  )}`;
+export function typeBadges(types: unknown[] = []) {
+  return (Array.isArray(types) ? types : []).map((type) => {
+    const key = String(type).toLowerCase();
+    return (
+      <span className="type-badge" data-type={key} key={key}>
+        {typeLabel(key)}
+      </span>
+    );
+  });
 }
