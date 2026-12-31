@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { readFileSync } from 'fs';
 import { formatDex, pokemonSprite, typeBadges, typeLabel } from '../src/legacy/pokemonMeta.js';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');

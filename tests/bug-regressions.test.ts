@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync } from 'fs';
 import { expect, test } from 'bun:test';
 import { tgGetNativeTheme } from '../src/legacy/core/telegram.js';
 

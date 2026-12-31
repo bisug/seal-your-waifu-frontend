@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'fs';
 import { expect, test } from 'bun:test';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
