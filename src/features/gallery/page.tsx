@@ -3,7 +3,6 @@ import { usePagedGrid } from "../../shared/api/use-paged-grid.ts";
 import { tgSelection } from "../../shared/telegram/mini-app.ts";
 import {
   CharacterGrid,
-  EmptyState,
   ErrorState,
   LoadingGrid,
 } from "../../entities/character/ui/cards.tsx";
@@ -37,8 +36,11 @@ export function GalleryPage() {
     <section className="page-shell">
       <header className="page-header">
         <div>
-          <h1 className="page-title">Character catalog</h1>
-          <p className="page-description">Browse every available character</p>
+          <p className="page-kicker">Catalog</p>
+          <h1 className="page-title">Gallery</h1>
+          <p className="page-description">
+            Browse every character in the collection.
+          </p>
         </div>
         <button
           type="button"
@@ -93,10 +95,24 @@ export function GalleryPage() {
         <LoadingGrid count={12} />
       ) : null}
       {!state.error && !state.loading && !state.items.length ? (
-        <EmptyState
-          title="No characters found"
-          message="Try a different search."
-        />
+        <div className="empty-state">
+          <h2 className="empty-title">No characters found</h2>
+          <p className="empty-message">
+            Try a different name or clear the current search.
+          </p>
+          {state.search ? (
+            <button
+              type="button"
+              className="button button--ghost"
+              onClick={() => {
+                grid.setSearch("");
+                tgSelection();
+              }}
+            >
+              Clear search
+            </button>
+          ) : null}
+        </div>
       ) : null}
       <CharacterGrid items={state.items} onOpen={onOpen} />
       <div
@@ -106,7 +122,7 @@ export function GalleryPage() {
         ref={sentinelRef as any}
       ></div>
       {state.loading && state.items.length ? (
-        <p className="loading-note">Loading moreâ€¦</p>
+        <p className="loading-note">Loading more...</p>
       ) : null}
     </section>
   );

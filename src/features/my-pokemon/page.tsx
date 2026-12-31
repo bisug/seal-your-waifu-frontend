@@ -1,4 +1,4 @@
-﻿import { useReducer, useState } from "react";
+import { useReducer, useState } from "react";
 import { getCurrentUser } from "../../shared/auth/session.ts";
 import { tgSelection } from "../../shared/telegram/mini-app.ts";
 import { EmptyState, PokemonGrid } from "../../entities/character/ui/cards.tsx";
@@ -37,7 +37,7 @@ export function MyPokemonPage({ context }: { context?: any }) {
             data-nav="pokedex"
             onClick={() => context?.navigate?.("pokedex")}
           >
-            Browse PokÃ©dex
+            Browse Pokedex
           </button>
         </div>
       </section>
@@ -192,7 +192,7 @@ export function MyPokemonPage({ context }: { context?: any }) {
           <input
             id="mypokemon-search"
             type="search"
-            placeholder="Search owned Pokemonâ€¦"
+            placeholder="Search owned Pokemon..."
             value={search}
             data-field="search"
             autoComplete="off"

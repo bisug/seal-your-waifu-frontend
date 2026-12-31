@@ -28,7 +28,11 @@ export function StaffPage() {
 
   return (
     <section className="page-shell">
-      <SectionHeader title="Staff" description="Curators and contributors" />
+      <SectionHeader
+        kicker="Team"
+        title="Staff"
+        description="Curators and contributors."
+      />
       <div className="stat-grid">
         <StatTile
           label="Staff"

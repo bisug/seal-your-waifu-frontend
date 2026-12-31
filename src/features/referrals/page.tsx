@@ -41,6 +41,7 @@ export function ReferralsPage({ context }: { context: any }) {
   if (list.error && !list.data?.length)
     return (
       <section className="page-shell page-shell--narrow">
+        <p className="page-kicker">Invite circle</p>
         <h1 className="page-title">Recruitment</h1>
         <ErrorState
           message={list.error}
@@ -52,8 +53,9 @@ export function ReferralsPage({ context }: { context: any }) {
   return (
     <section className="page-shell page-shell--narrow">
       <SectionHeader
+        kicker="Invite circle"
         title="Recruitment"
-        description="Invite friends and earn Coins"
+        description="Invite friends and earn Coins."
       />
       <div className="panel referral-link">
         <span className="stat-label">Your referral link</span>

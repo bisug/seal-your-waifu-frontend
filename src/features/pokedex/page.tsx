@@ -1,4 +1,4 @@
-﻿import { useReducer, useRef, useState } from "react";
+import { useReducer, useRef, useState } from "react";
 import { getCurrentUser } from "../../shared/auth/session.ts";
 import { usePagedGrid } from "../../shared/api/use-paged-grid.ts";
 import { tgSelection } from "../../shared/telegram/mini-app.ts";
@@ -65,10 +65,10 @@ export function PokedexPage() {
   const resultLabel = `${formatNumber(resultCount)} ${resultCount === 1 ? "result" : "results"}`;
   const statusText =
     state.loading && !items.length
-      ? "Loading Pokemonâ€¦"
+      ? "Loading Pokemon..."
       : filtered
         ? `${resultLabel}${selectedType ? ` Â· ${typeLabel(selectedType)}` : ""}`
-        : `${resultLabel} in the PokÃ©dex`;
+        : `${resultLabel} in the Pokedex`;
 
   function setType(nextType: string) {
     if (nextType === selectedType) return;
@@ -94,22 +94,25 @@ export function PokedexPage() {
     <section className="page-shell">
       <header className="page-header">
         <div>
-          <h1 className="page-title">PokÃ©dex</h1>
+          <p className="page-kicker">Species index</p>
+          <h1 className="page-title">Pokedex</h1>
           <p className="page-description">
-            Browse every species and track your collection.
+            Browse every species and track what you have caught.
           </p>
         </div>
         <button
           type="button"
           className="icon-button"
           data-action="refresh"
-          aria-label="Refresh PokÃ©dex"
+          aria-label="Refresh Pokedex"
           onClick={() => {
             tgSelection();
             grid.refresh();
           }}
         >
-          â†»
+          <svg aria-hidden="true">
+            <use href="#i-refresh"></use>
+          </svg>
         </button>
       </header>
 
@@ -147,7 +150,7 @@ export function PokedexPage() {
           <input
             id="pokedex-search"
             type="search"
-            placeholder="Search by name or #numberâ€¦"
+            placeholder="Search by name or #number..."
             value={state.search}
             data-field="search"
             autoComplete="off"
@@ -264,7 +267,7 @@ export function PokedexPage() {
       <PokemonGrid items={items} onOpen={onOpen} />
       {state.loading && items.length ? (
         <p className="loading-note poke-more" role="status">
-          Loading more Pokemonâ€¦
+          Loading more Pokemon...
         </p>
       ) : null}
       <div

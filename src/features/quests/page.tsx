@@ -97,6 +97,7 @@ export function QuestsPage() {
   if (error && !data)
     return (
       <section className="page-shell page-shell--narrow">
+        <p className="page-kicker">Missions</p>
         <h1 className="page-title">Tasks</h1>
         <ErrorState message={error} onRetry={() => void refresh(true)} />
       </section>
@@ -106,6 +107,7 @@ export function QuestsPage() {
     <section className="page-shell page-shell--narrow">
       <header className="page-header">
         <div>
+          <p className="page-kicker">Missions</p>
           <h1 className="page-title">Tasks</h1>
           <p className="page-description">
             Daily missions and milestone rewards

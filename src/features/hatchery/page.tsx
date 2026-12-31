@@ -384,8 +384,9 @@ export function HatcheryPage({ context }: { context?: any }) {
   return (
     <section className="page-shell page-shell--narrow">
       <SectionHeader
+        kicker="Hatchery"
         title="Incubation"
-        description="Incubate eggs, hatch characters and fuse duplicates"
+        description="Incubate eggs, hatch characters, and fuse duplicates."
       />
 
       <section className="incubation-overview" aria-label="Incubator status">

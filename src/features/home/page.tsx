@@ -67,7 +67,7 @@ export function ProfilePage({
     streak > 0 ? `${streak}-day streak` : "",
   ]
     .filter(Boolean)
-    .join(" • ");
+    .join(" / ");
 
   return (
     <section className="page-shell home-shell">
@@ -92,11 +92,14 @@ export function ProfilePage({
             <p className="home-meta">{meta}</p>
           </div>
         </div>
-        <ProgressBar
-          current={xpCurrent}
-          total={xpNeeded}
-          label={`Level ${level} progress`}
-        />
+        <div className="home-hero-progress">
+          <p className="page-kicker">Collector record</p>
+          <ProgressBar
+            current={xpCurrent}
+            total={xpNeeded}
+            label={`Level ${level} progress`}
+          />
+        </div>
       </header>
 
       <h2 className="section-title">At a glance</h2>

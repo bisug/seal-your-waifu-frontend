@@ -18,6 +18,7 @@ export function AchievementsPage() {
   if (error && !data)
     return (
       <section className="page-shell page-shell--narrow">
+        <p className="page-kicker">Badges</p>
         <h1 className="page-title">Milestones</h1>
         <ErrorState message={error} onRetry={() => void refresh(true)} />
       </section>
@@ -34,8 +35,9 @@ export function AchievementsPage() {
   return (
     <section className="page-shell page-shell--narrow">
       <SectionHeader
+        kicker="Badges"
         title="Milestones"
-        description="Achievements and honors you have earned"
+        description="Achievements and honors you have earned."
       />
       <div className="stat-grid">
         <StatTile label="Unlocked" value={`${unlocked} / ${items.length}`} />

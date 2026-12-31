@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
   apiFetch,
   getErrorMessage,
@@ -158,6 +158,7 @@ export function PassPage({ context: _context }: { context?: any }) {
   if (error && !data) {
     return (
       <section className="page-shell page-shell--narrow">
+        <p className="page-kicker">Season track</p>
         <h1 className="page-title">Season Pass</h1>
         <ErrorState message={error} onRetry={() => void refresh(true)} />
       </section>
@@ -166,7 +167,7 @@ export function PassPage({ context: _context }: { context?: any }) {
   if (!data) {
     return (
       <section className="page-shell page-shell--narrow">
-        <SectionHeader title="Season Pass" description="Loadingâ€¦" />
+        <SectionHeader title="Season Pass" description="Loading..." />
       </section>
     );
   }

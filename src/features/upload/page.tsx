@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { apiFetch, getErrorMessage } from "../../shared/api/client.ts";
 import { refreshUser } from "../../shared/auth/session.ts";
 import { tgSelection } from "../../shared/telegram/mini-app.ts";
@@ -205,7 +205,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
                 type="url"
                 data-field="url"
                 value={mediaUrl}
-                placeholder="https://â€¦"
+                placeholder="https://..."
                 onChange={(e) => setMediaUrl(e.target.value)}
               />
             </label>
@@ -227,7 +227,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
             <input
               data-field="mal-query"
               value={malQuery}
-              placeholder="Search anime titleâ€¦"
+              placeholder="Search anime title..."
               onChange={(e) => setMalQuery(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -246,7 +246,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
                 void searchMal();
               }}
             >
-              {malBusy ? "Loadingâ€¦" : "Search"}
+              {malBusy ? "Loading..." : "Search"}
             </button>
           </div>
           {malAnimeResults.length ? (
@@ -311,7 +311,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
                 data-field="name"
                 value={character.name}
                 required
-                placeholder="Character nameâ€¦"
+                placeholder="Character name..."
                 onChange={(e) =>
                   setCharacter((c) => ({ ...c, name: e.target.value }))
                 }
@@ -323,7 +323,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
                 data-field="anime"
                 value={character.anime}
                 required
-                placeholder="Origin anime or franchiseâ€¦"
+                placeholder="Origin anime or franchise..."
                 onChange={(e) =>
                   setCharacter((c) => ({ ...c, anime: e.target.value }))
                 }
@@ -350,7 +350,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
           className="button button--wide"
           disabled={submitting || !rights}
         >
-          {submitting ? "Uploadingâ€¦" : "Submit character"}
+          {submitting ? "Uploading..." : "Submit character"}
         </button>
       </form>
     </section>

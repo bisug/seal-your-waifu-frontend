@@ -128,6 +128,7 @@ export function LeaderboardPage({ context }: { context: any }) {
   if (error && !data)
     return (
       <section className="page-shell">
+        <p className="page-kicker">Rankings</p>
         <h1 className="page-title">Leaderboard</h1>
         <ErrorState message={error} onRetry={() => void refresh(true)} />
       </section>
@@ -137,6 +138,7 @@ export function LeaderboardPage({ context }: { context: any }) {
     <section className="page-shell">
       <header className="page-header">
         <div>
+          <p className="page-kicker">Rankings</p>
           <h1 className="page-title">Leaderboard</h1>
           <p className="page-description">
             {live ? (

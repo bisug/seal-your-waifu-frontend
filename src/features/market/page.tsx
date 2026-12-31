@@ -156,10 +156,14 @@ export function MarketPage({ context }: { context: any }) {
     <section className="page-shell">
       <header className="page-header">
         <div>
+          <p className="page-kicker">Trading desk</p>
           <h1 className="page-title">Market</h1>
           <p className="page-description">
-            Rotating characters. Resets in{" "}
-            <span data-countdown>{countdown(hub?.reset_at, now)}</span>
+            Rotating stock. Next reset in{" "}
+            <span className="font-mono" data-countdown>
+              {countdown(hub?.reset_at, now)}
+            </span>
+            .
           </p>
         </div>
         <button
@@ -189,6 +193,9 @@ export function MarketPage({ context }: { context: any }) {
         </span>
         <span>
           Affordable <strong className="font-mono">{affordable}</strong>
+        </span>
+        <span>
+          Showing <strong className="font-mono">{items.length}</strong>
         </span>
       </div>
       <div className="filter-panel">

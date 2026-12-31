@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   apiFetch,
   getErrorMessage,
@@ -241,7 +241,7 @@ export function TradingPage({ context }: { context: any }) {
                 data-action="load-target"
                 onClick={() => void loadTarget()}
               >
-                {busy === "load-target" ? "Loadingâ€¦" : "Load"}
+                {busy === "load-target" ? "Loading..." : "Load"}
               </button>
             </div>
           </div>
@@ -254,7 +254,7 @@ export function TradingPage({ context }: { context: any }) {
                 type="search"
                 value={targetSearch}
                 data-field="target-search"
-                placeholder="Search their collectionâ€¦"
+                placeholder="Search their collection..."
                 onChange={(e) => setTargetSearch(e.target.value)}
               />
             </label>
@@ -283,7 +283,7 @@ export function TradingPage({ context }: { context: any }) {
                 type="search"
                 value={mySearch}
                 data-field="my-search"
-                placeholder="Search your collectionâ€¦"
+                placeholder="Search your collection..."
                 onChange={(e) => setMySearch(e.target.value)}
               />
             </label>
@@ -311,7 +311,7 @@ export function TradingPage({ context }: { context: any }) {
             disabled={!theirPick || !myPick || !targetId || busy === "send"}
             onClick={() => void send()}
           >
-            {busy === "send" ? "Sendingâ€¦" : "Send trade offer"}
+            {busy === "send" ? "Sending..." : "Send trade offer"}
           </button>
         </>
       ) : offers.error && !shown.length ? (
