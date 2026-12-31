@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { formatNumber, getStockRemaining, isSoldOut } from '../assets/js/utils.js';
-import { findPokemonSuggestions } from '../assets/js/fuzzyPokemon.js';
+import { formatNumber, getStockRemaining, isSoldOut } from '../src/legacy/utils.js';
+import { findPokemonSuggestions } from '../src/legacy/fuzzyPokemon.js';
 
 test('formats numbers', () => {
   expect(formatNumber(1234)).toBe('1,234');

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { formatDex, pokemonSprite, typeBadges, typeLabel } from '../assets/js/pokemonMeta.js';
+import { formatDex, pokemonSprite, typeBadges, typeLabel } from '../src/legacy/pokemonMeta.js';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -21,12 +21,14 @@ test('pokemon meta helpers format dex, types and sprites', () => {
 
 test('pokemon pages use the shared detail dialog and filters', () => {
   const index = read('../index.html');
-  const pokedex = read('../assets/js/pages/pokedex.js');
-  const mypokemon = read('../assets/js/pages/mypokemon.js');
-  const detail = read('../assets/js/components/pokemonDetail.js');
-  const css = read('../assets/styles/base.css');
-  expect(index).toContain('<dialog id="pokemon-detail"');
-  expect(index).toContain('data-poke-detail');
+  const appTsx = read('../src/App.tsx');
+  const shell = `${index}\n${appTsx}`;
+  const pokedex = read('../src/legacy/pages/pokedex.js');
+  const mypokemon = read('../src/legacy/pages/mypokemon.js');
+  const detail = read('../src/legacy/components/pokemonDetail.js');
+  const css = read('../public/assets/styles/base.css');
+  expect(shell).toContain('id="pokemon-detail"');
+  expect(shell).toContain('data-poke-detail');
   expect(pokedex).toContain('data-type-filter');
   expect(pokedex).toContain('openPokemonDetail');
   expect(mypokemon).toContain('partner-hero');

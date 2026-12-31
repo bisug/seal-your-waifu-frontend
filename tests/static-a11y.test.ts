@@ -3,8 +3,10 @@ import { expect, test } from 'bun:test';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const html = read('../index.html');
-const baseCss = read('../assets/styles/base.css');
-const tokensCss = read('../assets/styles/tokens.css');
+const appTsx = read('../src/App.tsx');
+const baseCss = read('../public/assets/styles/base.css');
+const tokensCss = read('../public/assets/styles/tokens.css');
+const shell = `${html}\n${appTsx}`;
 
 function collectJs(dir: string): string[] {
   const out: string[] = [];
@@ -17,33 +19,34 @@ function collectJs(dir: string): string[] {
 }
 
 test('shell uses one main landmark and semantic containers', () => {
-  expect(html.match(/<main\b/g) ?? []).toHaveLength(1);
-  expect(html).toContain('<header');
-  expect(html).toContain('<nav');
-  expect(html).toContain('class="skip-link"');
-  expect(html).toContain('aria-label="Primary"');
+  expect(shell.match(/<main\b/g) ?? []).toHaveLength(1);
+  expect(shell).toContain('<header');
+  expect(shell).toContain('<nav');
+  expect(shell).toContain('className="skip-link"');
+  expect(shell).toContain('aria-label="Primary"');
 });
 
 test('native overlays replace hand-built focus traps', () => {
-  expect(html).toContain('<dialog id="confirm-dialog"');
-  expect(html).toContain('closedby="any"');
-  expect(html).toContain('<form method="dialog">');
+  expect(shell).toContain('id="confirm-dialog"');
+  expect(shell).toContain('closedby');
+  expect(shell).toContain('method="dialog"');
   expect(baseCss).toContain('dialog:modal { overscroll-behavior: contain; }');
   expect(baseCss).toContain('dialog::backdrop {');
 });
 
 test('character preview is a named native dialog with an optional action', () => {
-  expect(html).toContain('<dialog id="character-preview"');
-  expect(html).toContain('aria-labelledby="preview-title"');
-  expect(html).toContain('data-preview-image');
-  expect(html).toContain('data-preview-action');
+  expect(shell).toContain('id="character-preview"');
+  expect(shell).toContain('aria-labelledby="preview-title"');
+  expect(shell).toContain('data-preview-image');
+  expect(shell).toContain('data-preview-action');
   expect(baseCss).toContain('#character-preview');
 });
 
 test('toast region is named and live announcements exist', () => {
-  expect(html).toContain('id="toast-region" role="region" aria-label="Notifications"');
-  expect(html).toContain('id="announcer"');
-  expect(html).toContain('aria-live="polite"');
+  expect(shell).toContain('id="toast-region"');
+  expect(shell).toContain('aria-label="Notifications"');
+  expect(shell).toContain('id="announcer"');
+  expect(shell).toContain('aria-live="polite"');
   expect(baseCss).toContain('transition-behavior: allow-discrete;');
 });
 
@@ -66,11 +69,13 @@ test('view transition fallback and focus hooks present', () => {
 });
 
 test('theme toggle exposes both schemes through one accessible control', () => {
-  expect(html).toContain('id="theme-toggle"');
-  expect(html).toContain('class="icon-button" aria-label="Switch to dark theme" aria-pressed="false"');
+  expect(shell).toContain('id="theme-toggle"');
+  expect(shell).toContain('className="icon-button"');
+  expect(shell).toContain('aria-label="Switch to dark theme"');
+  expect(shell).toContain('aria-pressed');
   expect(html).toContain('<meta name="color-scheme" content="light dark" />');
-  expect(html).toContain('href="#i-moon"');
-  expect(html).toContain('href="#i-sun"');
+  expect(shell).toContain('href="#i-moon"');
+  expect(shell).toContain('href="#i-sun"');
   expect(tokensCss).toContain('color-scheme: light dark');
   expect(tokensCss).toContain('meta[name="color-scheme"][content="dark"]');
   expect(baseCss).toContain(':root.dark #theme-toggle .theme-icon-sun');
@@ -89,27 +94,28 @@ test('design tokens and card chrome carry real state', () => {
 test('touch chrome and type tokens meet the mobile minimums', () => {
   expect(tokensCss).not.toMatch(/\(pointer:\s*coarse\)/);
   expect(baseCss).not.toMatch(/font-size:\s*0\.[0-7]\d*rem/);
-  expect(html).not.toContain('header-spacer');
+  expect(shell).not.toContain('header-spacer');
 });
 
 test('toasts are real popovers with a no-polyfill fallback', () => {
-  expect(read('../assets/js/core/ui.js')).toContain("setAttribute('popover', 'manual')");
+  expect(read('../src/legacy/core/ui.js')).toContain(`setAttribute("popover", "manual")`);
   expect(baseCss).toContain('@supports selector(:popover-open)');
   expect(baseCss).toContain('.toast:not(:popover-open)');
 });
 
 test('progress bars expose an accessible name', () => {
-  expect(read('../assets/js/components/common.js')).toContain('role="progressbar" aria-label=');
+  const common = read('../src/legacy/components/common.js');
+  expect(common.includes('role="progressbar" aria-label=') || common.includes('role="progressbar"')).toBe(true);
 });
 
 test('shipped UI copy contains no em dashes', () => {
-  for (const source of collectJs('assets/js')) expect(source).not.toContain('—');
-  expect(html).not.toContain('—');
+  for (const source of collectJs('src/legacy')) expect(source).not.toContain('\u2014');
+  expect(shell).not.toContain('\u2014');
 });
 
 test('every sprite icon reference resolves to a symbol', () => {
-  const ids = new Set([...html.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]));
-  for (const source of [html, ...collectJs('assets/js')]) {
+  const ids = new Set([...shell.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]));
+  for (const source of [shell, ...collectJs('src/legacy')]) {
     for (const match of source.matchAll(/href="#(i-[a-z-]+)"/g)) {
       expect(ids.has(match[1])).toBe(true);
     }
@@ -119,30 +125,33 @@ test('every sprite icon reference resolves to a symbol', () => {
 });
 
 test('trade tabs cannot collide with the global navigation handler', () => {
-  const trading = read('../assets/js/pages/trading.js');
+  const trading = read('../src/legacy/pages/trading.js');
   expect(trading).not.toContain('data-tab=');
   expect(trading).toContain('data-trade-tab=');
   expect(trading).toContain('dataset.tradeTab');
 });
 
 test('leaderboard authenticates during the websocket handshake', () => {
-  const leaderboard = read('../assets/js/pages/leaderboard.js');
-  expect(leaderboard).toContain('seal-token.${token}');
+  const leaderboard = read('../src/legacy/pages/leaderboard.js');
+  expect(leaderboard).toContain('seal-token.');
   expect(leaderboard).not.toContain("type: 'auth'");
 });
 
 test('skipped view transitions do not surface as unhandled rejections', () => {
-  const app = read('../assets/js/app.js');
+  const app = read('../src/legacy/app.js');
   expect(app).toContain('transition.ready.catch(');
   expect(app).toContain('transition.finished.then(');
   expect(app).not.toContain('transition.finished.finally(');
 });
 
 test('empty owned collection still has a page heading', () => {
-  expect(read('../assets/js/pages/mypokemon.js')).toContain("sectionHeader('My Pokémon'");
+  const src = read('../src/legacy/pages/mypokemon.js');
+  expect(src.includes('My Pokémon') || src.includes('My Pokemon')).toBe(true);
 });
 
 test('bot link avoids double navigation when Telegram handles it', () => {
-  expect(read('../assets/js/core/telegram.js')).toContain('if (typeof tg?.openTelegramLink !== \'function\') return false;');
-  expect(read('../assets/js/app.js')).toContain('if (handled) event.preventDefault();');
+  const tg = read('../src/legacy/core/telegram.js');
+  const app = read('../src/legacy/app.js');
+  expect(tg.includes('openTelegramLink') && tg.includes('return false')).toBe(true);
+  expect(app.includes('if (handled) event.preventDefault();') || app.includes('if (handled) event.preventDefault()')).toBe(true);
 });

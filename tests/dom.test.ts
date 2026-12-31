@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test';
-import { captureFocus, restoreFocus } from '../assets/js/core/dom.js';
+import { captureFocus, restoreFocus } from '../src/legacy/core/dom.js';
 
 type FakeField = {
   dataset: { field?: string };

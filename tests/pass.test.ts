@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { rewardLabel } from '../assets/js/pages/pass.js';
+import { rewardLabel } from '../src/legacy/pages/pass.js';
 
 test('formats shards and egg rewards', () => {
   expect(rewardLabel({ free: { type: 'shards', amount: 1200 } }, 'free')).toBe('1,200 Coins');

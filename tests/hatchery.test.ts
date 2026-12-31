@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { formatRemaining, remainingMinutes, remainingSeconds } from '../assets/js/pages/hatchery.js';
+import { formatRemaining, remainingMinutes, remainingSeconds } from '../src/legacy/pages/hatchery.js';
 
 test('hatchery uses hatch_time when present', () => {
   const now = Date.UTC(2026, 0, 1, 12, 0, 0);
