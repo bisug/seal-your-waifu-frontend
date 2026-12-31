@@ -1,24 +1,26 @@
-# Seal Your Waifu Frontend
+﻿# Seal Your Waifu Frontend
 
-Static Telegram Mini App for Seal Your Waifu. No build step.
+Telegram Mini App frontend for Seal Your Waifu. Built with React + TypeScript + Tailwind CSS + Vite, powered by Bun.
 
 Backend repo: https://github.com/bisug/seal-your-waifu-backend  
 Backend (Heroku): `pumpkinpie`
 
-## What this is
+## Stack
 
-- Plain HTML/CSS/JS frontend served as static files.
-- Calls backend API using `assets/config.js`.
-- Authenticates with Telegram WebApp init data via backend.
+- Bun (package manager, scripts, fmt/lint)
+- Vite 8
+- React 19
+- TypeScript
+- Tailwind CSS v4
 
 ## Configure
 
-Edit `assets/config.js`:
+Edit `public/assets/config.js`:
 
 ```js
 window.SEAL_CONFIG = {
-  API_PREFIX: 'v1_7b82',
-  API_BASE: 'https://pumpkinpie-9ba994f4b9d3.herokuapp.com',
+  API_PREFIX: "v1_7b82",
+  API_BASE: "https://pumpkinpie-9ba994f4b9d3.herokuapp.com",
   TIMEOUT_MS: 8000,
   ...(window.SEAL_CONFIG || {}),
 };
@@ -31,34 +33,37 @@ Rules:
 
 ## Local development
 
-Run tests:
-
 ```bash
-bun test
+bun install
+bun run dev
 ```
 
-Serve locally:
+## Checks
 
 ```bash
-python -m http.server 8123 --bind 127.0.0.1
+bun run typecheck
+bun run lint
+bun run fmt:check
+bun run check
 ```
 
-Open `http://127.0.0.1:8123`.
+## Build
 
-For full Telegram Mini App auth behavior, test through Telegram with real backend config.
+```bash
+bun run build
+bun run preview
+```
+
+Build output: `dist/`.
 
 ## Deploy (Cloudflare Pages)
 
-Cloudflare Pages project should point to this repo.
-
 Recommended settings:
 
-- Framework preset: `None`
-- Build command: *(empty)*
-- Build output directory: `.`
+- Framework preset: `None` / `Vite` (either works with explicit commands)
+- Build command: `bun install && bun run build`
+- Build output directory: `dist`
 - Root directory: *(repo root)*
-
-No environment variables required for the static build.
 
 After deploy:
 

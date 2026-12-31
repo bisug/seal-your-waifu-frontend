@@ -1,0 +1,12 @@
+﻿@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+/* Tailwind theme bridges to existing design tokens. */
+@theme {
+  --color-surface-glass: var(--color-surface-glass);
+  --color-brand: var(--color-accent);
+  --color-brand-ink: var(--color-accent-ink);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}

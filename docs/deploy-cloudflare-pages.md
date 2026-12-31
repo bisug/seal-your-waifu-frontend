@@ -1,6 +1,6 @@
-# Deploy Frontend to Cloudflare Pages
+﻿# Deploy Frontend to Cloudflare Pages
 
-This frontend is a static site (no build). Backend is separate (Heroku `pumpkinpie`).
+This frontend is a Vite app (Bun build). Backend is separate (Heroku `pumpkinpie`).
 
 ## 1. Create Pages project
 
@@ -11,15 +11,15 @@ In Cloudflare Dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git:
 
 ## 2. Build settings
 
-- Framework preset: `None`
-- Build command: *(leave empty)*
-- Build output directory: `.`
+- Framework preset: `None` (or Vite)
+- Build command: `bun install && bun run build`
+- Build output directory: `dist`
 
 Save and deploy.
 
 ## 3. Set backend URL
 
-Before or after deploy, ensure `assets/config.js` has:
+Before or after deploy, ensure `public/assets/config.js` has:
 
 - `API_BASE`: `https://pumpkinpie-9ba994f4b9d3.herokuapp.com` (or your real Heroku backend URL)
 - `API_PREFIX`: value equal to backend `API_VERSION_PREFIX` (`v1_7b82`)
@@ -49,5 +49,5 @@ In BotFather, set the Mini App / Web App URL to the same Cloudflare Pages URL.
 ## Notes
 
 - No secrets in frontend.
-- If API prefix changes on backend, update `assets/config.js` and redeploy.
+- If API prefix changes on backend, update `public/assets/config.js` and redeploy.
 - If Pages domain changes, update backend `WEB_APP_URL`.

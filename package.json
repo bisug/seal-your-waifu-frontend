@@ -1,0 +1,31 @@
+{
+  "name": "seal-your-waifu-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "dev": "bunx --bun vite",
+    "build": "bun check && bunx --bun vite build",
+    "preview": "bunx --bun vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "bun check",
+    "lint": "bun lint src",
+    "lint:fix": "bun lint --fix src",
+    "fmt": "bun fmt src index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json",
+    "fmt:check": "bun fmt --check src index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json",
+    "check": "bun check && bun lint src && bun fmt --check src index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}
