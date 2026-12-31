@@ -1,5 +1,6 @@
 ﻿import { useEffect } from "react";
 import { tgHaptic } from "../../shared/telegram/mini-app.ts";
+import { Icon } from "../../shared/ui/primitives.tsx";
 import { TelegramLogin } from "../auth/ui/telegram-login.tsx";
 
 const TELEGRAM_URL = "https://t.me/SealYourWaifuBot/app";
@@ -44,9 +45,7 @@ export function AuthRequired({ onRetry }: { onRetry: () => void }) {
   return (
     <section className="error-page">
       <div className="error-icon error-icon--accent">
-        <svg aria-hidden="true">
-          <use href="#i-shield"></use>
-        </svg>
+        <Icon name="i-shield" />
       </div>
       <h1 className="error-title">Open SEAL in Telegram</h1>
       <p className="error-body">
@@ -62,9 +61,7 @@ export function AuthRequired({ onRetry }: { onRetry: () => void }) {
           data-action="open-bot"
         >
           Open in Telegram
-          <svg aria-hidden="true">
-            <use href="#i-external"></use>
-          </svg>
+          <Icon name="i-external" />
         </a>
         <button
           type="button"
@@ -105,10 +102,7 @@ export function ServerError({
       footer="Critical core exception"
     >
       <button type="button" className="button" onClick={onRetry}>
-        <svg aria-hidden="true">
-          <use href="#i-refresh"></use>
-        </svg>{" "}
-        Try again
+        <Icon name="i-refresh" /> Try again
       </button>
     </ErrorShell>
   );

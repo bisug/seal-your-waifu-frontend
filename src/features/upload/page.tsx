@@ -294,7 +294,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
                     }}
                   >
                     {item.name}
-                    {item.role ? ` Â· ${item.role}` : ""}
+                    {item.role ? ` ? ${item.role}` : ""}
                   </button>
                 ))}
               </div>

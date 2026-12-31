@@ -11,6 +11,7 @@ import {
   typeBadges,
   typeLabel,
 } from "../../entities/pokemon/model/pokemon-meta.tsx";
+import { Button } from "../../shared/ui/primitives.tsx";
 
 export function MyPokemonPage({ context }: { context?: any }) {
   const [search, setSearch] = useState("");
@@ -31,14 +32,12 @@ export function MyPokemonPage({ context }: { context?: any }) {
           message="Catch a wild Pokemon in a group chat. Guess its name before anyone else to claim it."
         />
         <div className="poke-empty-actions">
-          <button
-            type="button"
-            className="button"
+          <Button
             data-nav="pokedex"
             onClick={() => context?.navigate?.("pokedex")}
           >
             Browse Pokedex
-          </button>
+          </Button>
         </div>
       </section>
     );
@@ -158,7 +157,7 @@ export function MyPokemonPage({ context }: { context?: any }) {
             <p className="text-meta">
               #{formatDex(active.dex)}
               {active.types?.length
-                ? ` Â· ${active.types.map(typeLabel).join(" / ")}`
+                ? ` · ${active.types.map(typeLabel).join(" / ")}`
                 : ""}
             </p>
             <div className="poke-types">{typeBadges(active.types)}</div>

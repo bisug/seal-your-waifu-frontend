@@ -16,6 +16,7 @@ import {
   typeLabel,
 } from "../../entities/pokemon/model/pokemon-meta.tsx";
 import { formatNumber } from "../../shared/lib/utils.ts";
+import { Icon } from "../../shared/ui/primitives.tsx";
 
 export function PokedexPage() {
   const { state, grid, sentinelRef } = usePagedGrid("/shop/pokemon", {
@@ -67,7 +68,7 @@ export function PokedexPage() {
     state.loading && !items.length
       ? "Loading Pokemon..."
       : filtered
-        ? `${resultLabel}${selectedType ? ` Â· ${typeLabel(selectedType)}` : ""}`
+        ? `${resultLabel}${selectedType ? ` · ${typeLabel(selectedType)}` : ""}`
         : `${resultLabel} in the Pokedex`;
 
   function setType(nextType: string) {
@@ -110,9 +111,7 @@ export function PokedexPage() {
             grid.refresh();
           }}
         >
-          <svg aria-hidden="true">
-            <use href="#i-refresh"></use>
-          </svg>
+          <Icon name="i-refresh" />
         </button>
       </header>
 

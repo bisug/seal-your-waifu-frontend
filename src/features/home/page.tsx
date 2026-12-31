@@ -1,5 +1,5 @@
 import { ProgressBar } from "../../shared/ui/common.tsx";
-import { Button } from "../../shared/ui/primitives.tsx";
+import { Button, Icon } from "../../shared/ui/primitives.tsx";
 import {
   FALLBACK_IMAGE,
   cdnUrl,
@@ -227,9 +227,7 @@ export function ProfilePage({
             onClick={() => onNavigate(tab)}
           >
             <span className="home-action-icon" aria-hidden="true">
-              <svg>
-                <use href={`#${icon}`}></use>
-              </svg>
+              <Icon name={icon} />
             </span>
             <span>
               <strong>{label}</strong>

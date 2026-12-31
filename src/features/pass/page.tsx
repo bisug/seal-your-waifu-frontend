@@ -271,7 +271,7 @@ export function PassPage({ context: _context }: { context?: any }) {
           <div>
             <strong>Vault</strong>
             <span className="text-meta">
-              {formatNumber(bank.shards)} Coins Â· {bank.eggs} eggs
+              {formatNumber(bank.shards)} Coins / {bank.eggs} eggs
             </span>
           </div>
           <button

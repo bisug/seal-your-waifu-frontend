@@ -16,6 +16,7 @@ import {
   getStockRemaining,
   isSoldOut,
 } from "../../shared/lib/utils.ts";
+import { Icon } from "../../shared/ui/primitives.tsx";
 
 function countdown(resetAt: string | null | undefined, now: number) {
   if (!resetAt) return "--:--";
@@ -176,9 +177,7 @@ export function MarketPage({ context }: { context: any }) {
             void loadData(true);
           }}
         >
-          <svg aria-hidden="true">
-            <use href="#i-refresh"></use>
-          </svg>
+          <Icon name="i-refresh" />
         </button>
       </header>
       <div className="hub-strip">

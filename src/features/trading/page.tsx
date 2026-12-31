@@ -224,7 +224,7 @@ export function TradingPage({ context }: { context: any }) {
       {tab === "new" ? (
         <>
           <div className="panel">
-            <span className="stat-label">1 Â· Player's Telegram ID</span>
+            <span className="stat-label">1. Player's Telegram ID</span>
             <div className="inline-form">
               <input
                 type="number"
@@ -247,7 +247,7 @@ export function TradingPage({ context }: { context: any }) {
           </div>
 
           <section className="trade-picker">
-            <h2 className="section-title">2 Â· Their character</h2>
+            <h2 className="section-title">2. Their character</h2>
             <label className="search-field">
               <span className="visually-hidden">Search their characters</span>
               <input
@@ -276,7 +276,7 @@ export function TradingPage({ context }: { context: any }) {
           </section>
 
           <section className="trade-picker">
-            <h2 className="section-title">3 Â· Your character</h2>
+            <h2 className="section-title">3. Your character</h2>
             <label className="search-field">
               <span className="visually-hidden">Search your characters</span>
               <input
