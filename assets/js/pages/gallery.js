@@ -36,7 +36,9 @@ export function mountGallery(root) {
             <h1 class="page-title">Character catalog</h1>
             <p class="page-description">Browse every available character</p>
           </div>
-          <button type="button" class="icon-button" data-action="refresh" aria-label="Refresh archive">↻</button>
+          <button type="button" class="icon-button" data-action="refresh" aria-label="Refresh gallery">
+            <svg aria-hidden="true"><use href="#i-refresh"></use></svg>
+          </button>
         </header>
         <div class="filter-panel">
           <label class="search-field">

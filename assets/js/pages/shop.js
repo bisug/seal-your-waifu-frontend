@@ -91,7 +91,9 @@ export function mountShop(root, { user }) {
             <h1 class="page-title">Market</h1>
             <p class="page-description">Rotating characters. Resets in <span data-countdown>${countdown(hub?.reset_at, now)}</span></p>
           </div>
-          <button type="button" class="icon-button" data-action="refresh" aria-label="Refresh market">↻</button>
+          <button type="button" class="icon-button" data-action="refresh" aria-label="Refresh market">
+            <svg aria-hidden="true"><use href="#i-refresh"></use></svg>
+          </button>
         </header>
         <div class="hub-strip">
           <span>Coins <strong class="font-mono">${formatNumber(hub?.balance ?? 0)}</strong></span>

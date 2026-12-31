@@ -24,8 +24,15 @@ select { font: inherit; color: inherit; }
 button,
 a {
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
-  transition: color 0.14s ease-out, background-color 0.14s ease-out, border-color 0.14s ease-out, opacity 0.14s ease-out, transform 0.1s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition: color 0.14s ease-out, background-color 0.14s ease-out, border-color 0.14s ease-out, opacity 0.14s ease-out, transform 0.1s ease-out;
+  }
 }
 
 button:disabled,
@@ -41,6 +48,8 @@ svg { max-inline-size: 100%; block-size: auto; }
 h1,
 h2,
 h3 { text-wrap: balance; }
+
+h1 { scroll-margin-top: 1rem; }
 
 p,
 li { text-wrap: pretty; }
@@ -535,7 +544,16 @@ dialog h2 { margin-block-start: 0; font-family: var(--font-display); }
 .toast::backdrop { background: transparent; }
 .toast[data-type='error'] { border-inline-start-color: var(--danger); }
 .toast[data-type='success'] { border-inline-start-color: var(--success); }
-.toast button { min-inline-size: var(--target-size); min-block-size: var(--target-size); border: 0; background: transparent; }
+.toast button {
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
+  border: 0;
+  border-radius: var(--radius-2);
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+}
 
 @supports selector(:popover-open) {
   .toast:not(:popover-open) { display: none; }
@@ -1038,6 +1056,9 @@ input[type='checkbox'] { inline-size: 1.25rem; block-size: 1.25rem; accent-color
   progress.loading-spinner:indeterminate,
   .spinner { animation: none; }
   #confirm-dialog[open] { animation: none; }
+  .trade-thumb:hover,
+  .char-card:hover,
+  .poke-card:hover { transform: none; }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
