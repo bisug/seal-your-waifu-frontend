@@ -245,3 +245,55 @@ export function AlertClose({
     </button>
   );
 }
+
+export type AnimatedBadgeStatus =
+  "neutral" | "info" | "success" | "warning" | "danger" | "loading";
+export type AnimatedBadgeSize = "sm" | "md";
+
+const BADGE_ICON: Record<AnimatedBadgeStatus, string> = {
+  neutral: "i-dot",
+  info: "i-info",
+  success: "i-check",
+  warning: "i-warning",
+  danger: "i-close",
+  loading: "i-refresh",
+};
+
+export function AnimatedBadge({
+  status = "neutral",
+  size = "md",
+  children,
+  icon,
+  showIcon = true,
+  pulse,
+  className = "",
+  ...props
+}: HTMLAttributes<HTMLSpanElement> & {
+  status?: AnimatedBadgeStatus;
+  size?: AnimatedBadgeSize;
+  icon?: ReactNode;
+  showIcon?: boolean;
+  pulse?: boolean;
+}) {
+  const isPulse = pulse ?? status === "loading";
+  return (
+    <span
+      {...props}
+      data-slot="animated-badge"
+      data-status={status}
+      className={`ui-abadge ui-abadge--${status} ui-abadge--${size} ${isPulse ? "ui-abadge--pulse" : ""} ${className}`.trim()}
+    >
+      {showIcon ? (
+        <span
+          className={`ui-abadge-icon ${status === "loading" ? "ui-abadge-icon--spin" : ""}`.trim()}
+          aria-hidden="true"
+        >
+          {icon ?? <Icon name={BADGE_ICON[status]} />}
+        </span>
+      ) : null}
+      {children != null && children !== "" ? (
+        <span className="ui-abadge-label">{children}</span>
+      ) : null}
+    </span>
+  );
+}
