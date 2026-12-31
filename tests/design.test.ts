@@ -32,7 +32,7 @@ test('loading states use a native spinner and reserved skeleton layout', () => {
   expect(baseCss).toContain('.skeleton-card');
   expect(baseCss).toContain('contain-intrinsic-size');
   expect(read('../src/app/App.tsx').toLowerCase()).toContain('loading-spinner');
-  const cards = read('../src/entities/character/ui/cards.ts');
+  const cards = read('../src/entities/character/ui/cards.tsx');
   expect(cards).toContain('inert');
   expect(cards).toContain('aria-hidden="true"');
 });
@@ -41,7 +41,7 @@ test('character cards show full artwork in a bento grid', () => {
   expect(baseCss).toMatch(/\.char-card img[^}]*object-fit:\s*contain/);
   expect(baseCss).toContain('.char-card--feature');
   expect(baseCss).toContain('grid-column: span 2');
-  expect(read('../src/entities/character/ui/cards.ts')).toContain('index % 5 === 0');
+  expect(read('../src/entities/character/ui/cards.tsx')).toContain('index % 5 === 0');
 });
 
 test('navigation menu exposes every section in one visible sheet', () => {

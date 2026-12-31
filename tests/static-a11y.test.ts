@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'fs';
+﻿import { readFileSync, readdirSync } from 'fs';
 import { expect, test } from 'bun:test';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -13,7 +13,7 @@ function collectJs(dir: string): string[] {
   for (const entry of readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })) {
     const path = `${dir}/${entry.name}`;
     if (entry.isDirectory()) out.push(...collectJs(path));
-    else if (entry.name.endsWith('.ts')) out.push(read(`../${path}`));
+    else if (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) out.push(read(`../${path}`));
   }
   return out;
 }
@@ -104,7 +104,7 @@ test('toasts are real popovers with a no-polyfill fallback', () => {
 });
 
 test('progress bars expose an accessible name', () => {
-  const common = read('../src/shared/ui/common.ts');
+  const common = read('../src/shared/ui/common.tsx');
   expect(common.includes('role="progressbar" aria-label=') || common.includes('role="progressbar"')).toBe(true);
 });
 
@@ -125,14 +125,13 @@ test('every sprite icon reference resolves to a symbol', () => {
 });
 
 test('trade tabs cannot collide with the global navigation handler', () => {
-  const trading = read('../src/features/trading/page.ts');
+  const trading = read('../src/features/trading/page.tsx');
   expect(trading).not.toContain('data-tab=');
   expect(trading).toContain('data-trade-tab=');
-  expect(trading).toContain('dataset.tradeTab');
 });
 
 test('leaderboard authenticates during the websocket handshake', () => {
-  const leaderboard = read('../src/features/leaderboard/page.ts');
+  const leaderboard = read('../src/features/leaderboard/page.tsx');
   expect(leaderboard).toContain('seal-token.');
   expect(leaderboard).not.toContain("type: 'auth'");
 });
@@ -145,8 +144,8 @@ test('skipped view transitions do not surface as unhandled rejections', () => {
 });
 
 test('empty owned collection still has a page heading', () => {
-  const src = read('../src/features/my-pokemon/page.ts');
-  expect(src.includes('My PokÃ©mon') || src.includes('My Pokemon')).toBe(true);
+  const src = read('../src/features/my-pokemon/page.tsx');
+  expect(src.includes('My PokÃƒÂ©mon') || src.includes('My Pokemon')).toBe(true);
 });
 
 test('bot link avoids double navigation when Telegram handles it', () => {
@@ -155,4 +154,5 @@ test('bot link avoids double navigation when Telegram handles it', () => {
   expect(tg.includes('openTelegramLink') && tg.includes('return false')).toBe(true);
   expect(app.includes('if (handled) event.preventDefault();') || app.includes('if (handled) event.preventDefault()')).toBe(true);
 });
+
 

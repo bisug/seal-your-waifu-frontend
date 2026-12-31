@@ -5,7 +5,7 @@ import { tgGetNativeTheme } from '../src/shared/telegram/mini-app.ts';
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 test('leaderboard re-authenticates after an auth close and caps retries', () => {
-  const source = read('../src/features/leaderboard/page.ts');
+  const source = read('../src/features/leaderboard/page.tsx');
   expect(source).toContain('secureInit()');
   expect(source).toContain('reconnectAttempts');
   expect(source).toContain('event.code === 4001');
@@ -31,7 +31,7 @@ test('app skips re-render when user identity and permissions are unchanged', () 
 });
 
 test('upload rejects whitespace-only names', () => {
-  const source = read('../src/features/upload/page.ts');
+  const source = read('../src/features/upload/page.tsx');
   expect(source).toContain("if (!character.name.trim() || !character.anime.trim()) {");
 });
 
