@@ -141,6 +141,7 @@ export default function App() {
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading",
   );
+  const [bootError, setBootError] = useState("");
   const [user, setUser] = useState(getCurrentUser());
   const [theme, setTheme] = useState(getTheme());
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -214,8 +215,10 @@ export default function App() {
         await bootstrapUser();
         setStatus("ready");
       } catch (cause) {
+        const message = getErrorMessage(cause);
+        setBootError(message);
         setStatus("error");
-        showToast(getErrorMessage(cause), "error");
+        showToast(message, "error");
         tgHaptic("notification", "error");
       }
     })();
@@ -277,9 +280,12 @@ export default function App() {
     showToast("Retrying...");
     try {
       await bootstrapUser();
+      setBootError("");
       setStatus("ready");
     } catch (cause) {
-      showToast(getErrorMessage(cause), "error");
+      const message = getErrorMessage(cause);
+      setBootError(message);
+      showToast(message, "error");
     }
   };
 
@@ -316,7 +322,9 @@ export default function App() {
       );
     }
     if (status === "error")
-      return <ServerError onRetry={() => void retryAuth()} />;
+      return (
+        <ServerError onRetry={() => void retryAuth()} message={bootError} />
+      );
     if (!user) return <AuthRequired onRetry={() => void retryAuth()} />;
     if (!isRouteValid(route))
       return (

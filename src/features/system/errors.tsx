@@ -82,7 +82,13 @@ export function AuthRequired({ onRetry }: { onRetry: () => void }) {
   );
 }
 
-export function ServerError({ onRetry }: { onRetry: () => void }) {
+export function ServerError({
+  onRetry,
+  message = "",
+}: {
+  onRetry: () => void;
+  message?: string;
+}) {
   useEffect(() => {
     tgHaptic("notification", "error");
   }, []);
@@ -91,7 +97,10 @@ export function ServerError({ onRetry }: { onRetry: () => void }) {
       code="500"
       title="Server error"
       lede={{ text: "Something went wrong on our end", color: "danger" }}
-      body="The server encountered an issue. Please try again in a moment."
+      body={
+        message ||
+        "The server encountered an issue. Please try again in a moment."
+      }
       icon={{ name: "alert", color: "danger" }}
       footer="Critical core exception"
     >
