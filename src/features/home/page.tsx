@@ -67,7 +67,7 @@ export function ProfilePage({
     streak > 0 ? `${streak}-day streak` : "",
   ]
     .filter(Boolean)
-    .join(" / ");
+    .join(" · ");
 
   return (
     <section className="page-shell home-shell">
@@ -99,6 +99,24 @@ export function ProfilePage({
             total={xpNeeded}
             label={`Level ${level} progress`}
           />
+          <div className="home-hero-actions">
+            <button
+              type="button"
+              className="button"
+              onClick={() => onNavigate("incubation")}
+            >
+              {readyEggs > 0
+                ? `Hatch ${readyEggs} ready egg${readyEggs > 1 ? "s" : ""}`
+                : "Open incubation"}
+            </button>
+            <button
+              type="button"
+              className="button button--ghost"
+              onClick={() => onNavigate("gallery")}
+            >
+              Browse gallery
+            </button>
+          </div>
         </div>
       </header>
 
@@ -192,7 +210,7 @@ export function ProfilePage({
               <p className="home-partner-name">{partner.name ?? "Pokemon"}</p>
               <p className="home-tile-hint">
                 {partner.level ? `Level ${partner.level}` : "No level yet"}
-                {partner.dex ? ` • #${partner.dex}` : ""}
+                {partner.dex ? ` · #${partner.dex}` : ""}
               </p>
               <button
                 type="button"

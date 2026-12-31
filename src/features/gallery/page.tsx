@@ -11,8 +11,8 @@ import { showCharacterPreview } from "../../entities/character/ui/character-prev
 const SORTS = [
   ["numeric_asc", "ID ascending"],
   ["numeric_desc", "ID descending"],
-  ["alphabet_asc", "Aâ€“Z"],
-  ["alphabet_desc", "Zâ€“A"],
+  ["alphabet_asc", "A-Z"],
+  ["alphabet_desc", "Z-A"],
 ] as const;
 
 export function GalleryPage() {

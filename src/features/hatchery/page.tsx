@@ -1,4 +1,4 @@
-﻿import { useEffect, useReducer, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { apiFetch, getErrorMessage } from "../../shared/api/client.ts";
 import { getCurrentUser, refreshUser } from "../../shared/auth/session.ts";
 import { tgHaptic, tgSelection } from "../../shared/telegram/mini-app.ts";
@@ -325,7 +325,7 @@ export function HatcheryPage({ context }: { context?: any }) {
                       void act(`/eggs/purify/${id}`, "Done.");
                     }}
                   >
-                    Purify Â· {formatPrice(egg.purify_price)}
+                    Purify · {formatPrice(egg.purify_price)}
                   </button>
                 ) : null}
                 <button
@@ -339,7 +339,7 @@ export function HatcheryPage({ context }: { context?: any }) {
                     void act(`/eggs/sell/${id}`, "Done.");
                   }}
                 >
-                  Sell Â· {formatPrice(egg.sell_price)}
+                  Sell · {formatPrice(egg.sell_price)}
                 </button>
               </>
             ) : null}
