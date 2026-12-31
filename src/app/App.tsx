@@ -38,6 +38,7 @@ import {
   tgSelection,
 } from "../shared/telegram/mini-app.ts";
 import { showAlert, showToast } from "../shared/ui/feedback.ts";
+import { BouncyAccordion } from "../shared/ui/bouncy-accordion.tsx";
 import {
   AuthRequired,
   Forbidden,
@@ -610,47 +611,64 @@ export default function App() {
             className="drawer-links"
             aria-label="All sections"
           >
-            {DRAWER_GROUPS.map((group) => {
-              const items = group.items.filter(
-                ([tab]) => !user || canView(tab as string, user),
-              );
-              if (!items.length) return null;
-              return (
-                <section
-                  className="drawer-group"
-                  aria-label={group.label}
-                  key={group.label}
-                >
-                  <h2 className="drawer-group-label">{group.label}</h2>
-                  <ul className="drawer-group-links">
-                    {items.map(([tab, label, hint, icon]) => (
-                      <li key={tab}>
-                        <button
-                          type="button"
-                          className="drawer-link"
-                          data-tab={tab}
-                          aria-current={route.tab === tab ? "page" : undefined}
-                          onClick={() => {
-                            go(tab as string);
-                            setDrawerOpen(false);
-                          }}
-                        >
-                          <span className="drawer-link-icon" aria-hidden="true">
-                            <svg>
-                              <use href={`#${icon}`}></use>
-                            </svg>
-                          </span>
-                          <span className="drawer-link-text">
-                            <span className="drawer-link-label">{label}</span>
-                            <span className="drawer-link-hint">{hint}</span>
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              );
-            })}
+            <BouncyAccordion
+              defaultValue={
+                DRAWER_GROUPS.find((g) =>
+                  g.items.some(([tab]) => tab === route.tab),
+                )?.label ??
+                DRAWER_GROUPS[0]?.label ??
+                null
+              }
+              collapsible
+              className="drawer-accordion"
+              items={DRAWER_GROUPS.flatMap((group) => {
+                const items = group.items.filter(
+                  ([tab]) => !user || canView(tab as string, user),
+                );
+                if (!items.length) return [];
+                return [
+                  {
+                    id: group.label,
+                    title: group.label,
+                    description: (
+                      <ul className="drawer-group-links">
+                        {items.map(([tab, label, hint, icon]) => (
+                          <li key={tab}>
+                            <button
+                              type="button"
+                              className="drawer-link"
+                              data-tab={tab}
+                              aria-current={
+                                route.tab === tab ? "page" : undefined
+                              }
+                              onClick={() => {
+                                go(tab as string);
+                                setDrawerOpen(false);
+                              }}
+                            >
+                              <span
+                                className="drawer-link-icon"
+                                aria-hidden="true"
+                              >
+                                <svg>
+                                  <use href={`#${icon}`}></use>
+                                </svg>
+                              </span>
+                              <span className="drawer-link-text">
+                                <span className="drawer-link-label">
+                                  {label}
+                                </span>
+                                <span className="drawer-link-hint">{hint}</span>
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ),
+                  },
+                ];
+              })}
+            />
           </nav>
         </div>
       </dialog>
