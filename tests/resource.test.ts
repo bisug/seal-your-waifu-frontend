@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { createResource } from '../src/legacy/core/resource.js';
+import { createResource } from '../src/shared/api/resource.js';
 
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 

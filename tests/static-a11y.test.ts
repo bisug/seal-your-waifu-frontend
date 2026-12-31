@@ -1,9 +1,9 @@
-import { readFileSync, readdirSync } from 'fs';
+﻿import { readFileSync, readdirSync } from 'fs';
 import { expect, test } from 'bun:test';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const html = read('../index.html');
-const appTsx = read('../src/App.tsx');
+const appTsx = read('../src/app/App.tsx');
 const baseCss = read('../public/assets/styles/base.css');
 const tokensCss = read('../public/assets/styles/tokens.css');
 const shell = `${html}\n${appTsx}`;
@@ -98,24 +98,24 @@ test('touch chrome and type tokens meet the mobile minimums', () => {
 });
 
 test('toasts are real popovers with a no-polyfill fallback', () => {
-  expect(read('../src/legacy/core/ui.js')).toContain(`setAttribute("popover", "manual")`);
+  expect(read('../src/shared/ui/feedback.js')).toContain(`setAttribute("popover", "manual")`);
   expect(baseCss).toContain('@supports selector(:popover-open)');
   expect(baseCss).toContain('.toast:not(:popover-open)');
 });
 
 test('progress bars expose an accessible name', () => {
-  const common = read('../src/legacy/components/common.js');
+  const common = read('../src/shared/ui/common.js');
   expect(common.includes('role="progressbar" aria-label=') || common.includes('role="progressbar"')).toBe(true);
 });
 
 test('shipped UI copy contains no em dashes', () => {
-  for (const source of collectJs('src/legacy')) expect(source).not.toContain('\u2014');
+  for (const source of collectJs('src')) expect(source).not.toContain('\u2014');
   expect(shell).not.toContain('\u2014');
 });
 
 test('every sprite icon reference resolves to a symbol', () => {
   const ids = new Set([...shell.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]));
-  for (const source of [shell, ...collectJs('src/legacy')]) {
+  for (const source of [shell, ...collectJs('src')]) {
     for (const match of source.matchAll(/href="#(i-[a-z-]+)"/g)) {
       expect(ids.has(match[1])).toBe(true);
     }
@@ -125,33 +125,34 @@ test('every sprite icon reference resolves to a symbol', () => {
 });
 
 test('trade tabs cannot collide with the global navigation handler', () => {
-  const trading = read('../src/legacy/pages/trading.js');
+  const trading = read('../src/features/trading/page.js');
   expect(trading).not.toContain('data-tab=');
   expect(trading).toContain('data-trade-tab=');
   expect(trading).toContain('dataset.tradeTab');
 });
 
 test('leaderboard authenticates during the websocket handshake', () => {
-  const leaderboard = read('../src/legacy/pages/leaderboard.js');
+  const leaderboard = read('../src/features/leaderboard/page.js');
   expect(leaderboard).toContain('seal-token.');
   expect(leaderboard).not.toContain("type: 'auth'");
 });
 
 test('skipped view transitions do not surface as unhandled rejections', () => {
-  const app = read('../src/legacy/app.js');
+  const app = read('../src/app/bootstrap/app.js');
   expect(app).toContain('transition.ready.catch(');
   expect(app).toContain('transition.finished.then(');
   expect(app).not.toContain('transition.finished.finally(');
 });
 
 test('empty owned collection still has a page heading', () => {
-  const src = read('../src/legacy/pages/mypokemon.js');
-  expect(src.includes('My Pokémon') || src.includes('My Pokemon')).toBe(true);
+  const src = read('../src/features/my-pokemon/page.js');
+  expect(src.includes('My PokÃ©mon') || src.includes('My Pokemon')).toBe(true);
 });
 
 test('bot link avoids double navigation when Telegram handles it', () => {
-  const tg = read('../src/legacy/core/telegram.js');
-  const app = read('../src/legacy/app.js');
+  const tg = read('../src/shared/telegram/mini-app.js');
+  const app = read('../src/app/bootstrap/app.js');
   expect(tg.includes('openTelegramLink') && tg.includes('return false')).toBe(true);
   expect(app.includes('if (handled) event.preventDefault();') || app.includes('if (handled) event.preventDefault()')).toBe(true);
 });
+

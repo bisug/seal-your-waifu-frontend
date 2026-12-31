@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { applyTheme, followSystemTheme, getTheme, hasStoredScheme, toggleTheme } from '../src/legacy/core/theme.js';
+import { applyTheme, followSystemTheme, getTheme, hasStoredScheme, toggleTheme } from '../src/shared/theme/theme.js';
 import { colorSchemeMeta } from './setup';
 
 describe('theme', () => {

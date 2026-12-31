@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { createPagedGrid } from '../src/legacy/core/paged.js';
+import { createPagedGrid } from '../src/shared/api/paged.js';
 
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 

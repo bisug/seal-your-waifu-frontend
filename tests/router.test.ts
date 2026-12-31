@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'bun:test';
-import { getCandidates, getInitialRoute, normalizeRouteToken, resolveRouteToken } from '../src/legacy/core/router.js';
+import { getCandidates, getInitialRoute, normalizeRouteToken, resolveRouteToken } from '../src/shared/router/router.js';
 
 beforeEach(() => {
   globalThis.window.location.search = '';

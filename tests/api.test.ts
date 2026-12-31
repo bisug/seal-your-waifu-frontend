@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test';
-import { apiFetch, ApiError, secureInit, setSessionToken } from '../src/legacy/core/api.js';
+import { apiFetch, ApiError, secureInit, setSessionToken } from '../src/shared/api/client.js';
 import { storage } from './setup';
 
 const jsonResponse = (status: number, body: unknown) =>

@@ -1,18 +1,18 @@
 import { readFileSync } from 'fs';
 import { expect, test } from 'bun:test';
-import { tgGetNativeTheme } from '../src/legacy/core/telegram.js';
+import { tgGetNativeTheme } from '../src/shared/telegram/mini-app.js';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 test('leaderboard re-authenticates after an auth close and caps retries', () => {
-  const source = read('../src/legacy/pages/leaderboard.js');
+  const source = read('../src/features/leaderboard/page.js');
   expect(source).toContain('secureInit()');
   expect(source).toContain('reconnectAttempts');
   expect(source).toContain('event.code === 4001');
 });
 
 test('app registers one Telegram theme listener', () => {
-  const source = read('../src/legacy/app.js');
+  const source = read('../src/app/bootstrap/app.js');
   expect(source.match(/onThemeChanged\(/g) ?? []).toHaveLength(1);
   expect(source).toContain('tgGetNativeTheme(');
 });
@@ -25,13 +25,13 @@ test('Telegram native theme is read from the WebApp bridge', () => {
 });
 
 test('app skips re-render when user identity and permissions are unchanged', () => {
-  const source = read('../src/legacy/app.js');
+  const source = read('../src/app/bootstrap/app.js');
   expect(source).toContain('accessKey(');
   expect(source).toContain('lastAccessKey');
 });
 
 test('upload rejects whitespace-only names', () => {
-  const source = read('../src/legacy/pages/upload.js');
+  const source = read('../src/features/upload/page.js');
   expect(source).toContain("if (!character.name.trim() || !character.anime.trim()) {");
 });
 
