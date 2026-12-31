@@ -159,7 +159,18 @@ function PokemonCard({
           <span className="poke-flag poke-flag--active">Partner</span>
         ) : owned ? (
           <span className="poke-flag poke-flag--owned" aria-hidden="true">
-            ✓
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 12l5 5L20 7" />
+            </svg>
           </span>
         ) : null}
       </span>
@@ -257,14 +268,32 @@ export function LoadingGrid({
 export function EmptyState({
   title,
   message,
+  action,
 }: {
   title: string;
   message: string;
+  action?: React.ReactNode;
 }) {
   return (
     <div className="empty-state">
+      <div className="empty-mark" aria-hidden="true">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="12" r="8" />
+          <path d="M8 12h8" />
+        </svg>
+      </div>
       <h2 className="empty-title">{title}</h2>
       <p className="empty-message">{message}</p>
+      {action ? <div className="empty-action">{action}</div> : null}
     </div>
   );
 }

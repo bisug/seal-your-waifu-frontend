@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type Props = {
   current: number;
   total: number;
@@ -42,18 +44,24 @@ export function ProgressBar({
 }
 
 export function SectionHeader({
+  kicker = "",
   title,
   description = "",
+  action = null,
 }: {
+  kicker?: string;
   title: string;
   description?: string;
+  action?: ReactNode;
 }) {
   return (
     <header className="page-header">
       <div>
+        {kicker ? <p className="page-kicker">{kicker}</p> : null}
         <h1 className="page-title">{title}</h1>
         {description ? <p className="page-description">{description}</p> : null}
       </div>
+      {action}
     </header>
   );
 }
@@ -64,7 +72,7 @@ export function StatTile({
   feature = false,
 }: {
   label: string;
-  value: React.ReactNode;
+  value: ReactNode;
   feature?: boolean;
 }) {
   return (
