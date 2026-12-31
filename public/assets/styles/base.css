@@ -1338,3 +1338,12 @@ input[type='checkbox'] { inline-size: 1.25rem; block-size: 1.25rem; accent-color
 .ui-switch:disabled { opacity: .6; cursor: not-allowed; }
 .ui-switch-thumb { inline-size: 20px; block-size: 20px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-1); transition: transform var(--dur-mid) var(--ease-standard); }
 .ui-switch-label { font-size: var(--type-caption-size); color: var(--color-text-primary); cursor: pointer; }
+
+/* Center morph modal (local) */
+.ui-modal-root { position: fixed; inset: 0; z-index: 1200; }
+.ui-modal-backdrop { position: absolute; inset: 0; border: 0; background: color-mix(in srgb, #000 28%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ui-modal-wrap { position: absolute; inset: 16px; display: grid; place-items: center; pointer-events: none; }
+.ui-modal-panel { pointer-events: auto; position: relative; width: min(100%, 28rem); max-height: calc(100dvh - 32px); overflow: auto; border-radius: 20px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-primary); box-shadow: var(--shadow-2); padding: 20px; animation: ui-modal-in var(--dur-slow) var(--ease-emphasized); transform-origin: center; }
+.ui-modal-close { position: absolute; top: 10px; right: 10px; }
+@keyframes ui-modal-in { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .ui-modal-panel { animation: none; } }
