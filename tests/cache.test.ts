@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { getEntryState, invalidate, load, peek, setData, subscribe } from '../src/shared/api/cache.js';
+import { getEntryState, invalidate, load, peek, setData, subscribe } from '../src/shared/api/cache.ts';
 
 test('deduplicates concurrent loads and honors TTL', async () => {
   let calls = 0;

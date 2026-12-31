@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { html, raw } from '../src/shared/lib/dom.js';
+import { html, raw } from '../src/shared/lib/dom.ts';
 
 describe('html templates', () => {
   it('keeps nested templates as markup instead of escaping them', () => {

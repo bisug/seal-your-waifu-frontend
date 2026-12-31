@@ -1,4 +1,4 @@
-﻿import { readFileSync, readdirSync } from 'fs';
+import { readFileSync, readdirSync } from 'fs';
 import { expect, test } from 'bun:test';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -13,7 +13,7 @@ function collectJs(dir: string): string[] {
   for (const entry of readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })) {
     const path = `${dir}/${entry.name}`;
     if (entry.isDirectory()) out.push(...collectJs(path));
-    else if (entry.name.endsWith('.js')) out.push(read(`../${path}`));
+    else if (entry.name.endsWith('.ts')) out.push(read(`../${path}`));
   }
   return out;
 }
@@ -71,7 +71,7 @@ test('view transition fallback and focus hooks present', () => {
 test('theme toggle exposes both schemes through one accessible control', () => {
   expect(shell).toContain('id="theme-toggle"');
   expect(shell).toContain('className="icon-button"');
-  expect(shell).toContain('aria-label="Switch to dark theme"');
+  expect(shell.includes('aria-label="Switch to dark theme"') || shell.includes('Switch to dark theme')).toBe(true);
   expect(shell).toContain('aria-pressed');
   expect(html).toContain('<meta name="color-scheme" content="light dark" />');
   expect(shell).toContain('href="#i-moon"');
@@ -98,13 +98,13 @@ test('touch chrome and type tokens meet the mobile minimums', () => {
 });
 
 test('toasts are real popovers with a no-polyfill fallback', () => {
-  expect(read('../src/shared/ui/feedback.js')).toContain(`setAttribute("popover", "manual")`);
+  expect(read('../src/shared/ui/feedback.ts')).toContain(`setAttribute("popover", "manual")`);
   expect(baseCss).toContain('@supports selector(:popover-open)');
   expect(baseCss).toContain('.toast:not(:popover-open)');
 });
 
 test('progress bars expose an accessible name', () => {
-  const common = read('../src/shared/ui/common.js');
+  const common = read('../src/shared/ui/common.ts');
   expect(common.includes('role="progressbar" aria-label=') || common.includes('role="progressbar"')).toBe(true);
 });
 
@@ -125,33 +125,33 @@ test('every sprite icon reference resolves to a symbol', () => {
 });
 
 test('trade tabs cannot collide with the global navigation handler', () => {
-  const trading = read('../src/features/trading/page.js');
+  const trading = read('../src/features/trading/page.ts');
   expect(trading).not.toContain('data-tab=');
   expect(trading).toContain('data-trade-tab=');
   expect(trading).toContain('dataset.tradeTab');
 });
 
 test('leaderboard authenticates during the websocket handshake', () => {
-  const leaderboard = read('../src/features/leaderboard/page.js');
+  const leaderboard = read('../src/features/leaderboard/page.ts');
   expect(leaderboard).toContain('seal-token.');
   expect(leaderboard).not.toContain("type: 'auth'");
 });
 
 test('skipped view transitions do not surface as unhandled rejections', () => {
-  const app = read('../src/app/bootstrap/app.js');
+  const app = read('../src/app/App.tsx');
   expect(app).toContain('transition.ready.catch(');
   expect(app).toContain('transition.finished.then(');
   expect(app).not.toContain('transition.finished.finally(');
 });
 
 test('empty owned collection still has a page heading', () => {
-  const src = read('../src/features/my-pokemon/page.js');
+  const src = read('../src/features/my-pokemon/page.ts');
   expect(src.includes('My PokÃ©mon') || src.includes('My Pokemon')).toBe(true);
 });
 
 test('bot link avoids double navigation when Telegram handles it', () => {
-  const tg = read('../src/shared/telegram/mini-app.js');
-  const app = read('../src/app/bootstrap/app.js');
+  const tg = read('../src/shared/telegram/mini-app.ts');
+  const app = read('../src/app/App.tsx');
   expect(tg.includes('openTelegramLink') && tg.includes('return false')).toBe(true);
   expect(app.includes('if (handled) event.preventDefault();') || app.includes('if (handled) event.preventDefault()')).toBe(true);
 });

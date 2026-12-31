@@ -31,8 +31,8 @@ test('loading states use a native spinner and reserved skeleton layout', () => {
   expect(baseCss).toContain('@media (prefers-reduced-motion: no-preference)');
   expect(baseCss).toContain('.skeleton-card');
   expect(baseCss).toContain('contain-intrinsic-size');
-  expect(read('../src/app/bootstrap/app.js').toLowerCase()).toContain('loading-spinner');
-  const cards = read('../src/entities/character/ui/cards.js');
+  expect(read('../src/app/App.tsx').toLowerCase()).toContain('loading-spinner');
+  const cards = read('../src/entities/character/ui/cards.ts');
   expect(cards).toContain('inert');
   expect(cards).toContain('aria-hidden="true"');
 });
@@ -41,11 +41,11 @@ test('character cards show full artwork in a bento grid', () => {
   expect(baseCss).toMatch(/\.char-card img[^}]*object-fit:\s*contain/);
   expect(baseCss).toContain('.char-card--feature');
   expect(baseCss).toContain('grid-column: span 2');
-  expect(read('../src/entities/character/ui/cards.js')).toContain('index % 5 === 0');
+  expect(read('../src/entities/character/ui/cards.ts')).toContain('index % 5 === 0');
 });
 
 test('navigation menu exposes every section in one visible sheet', () => {
-  const app = read('../src/app/bootstrap/app.js');
+  const app = read('../src/app/App.tsx');
   expect(shell).toContain('data-action="open-menu"');
   expect(shell).toContain('id="nav-drawer"');
   expect(shell).not.toContain('Drawer-scroller');
@@ -55,11 +55,11 @@ test('navigation menu exposes every section in one visible sheet', () => {
 });
 
 test('home dashboard is a bento overview with quick actions', () => {
-  const profile = read('../src/features/home/page.js');
+  const profile = read('../src/features/home/page.tsx');
   expect(profile).toContain('home-hero');
   expect(profile).toContain('home-bento');
   expect(profile).toContain('home-actions');
   expect(profile).toContain('current_pokemon');
-  expect(profile).toContain('progressBar');
+  expect(profile.includes('progressBar') || profile.includes('ProgressBar')).toBe(true);
   expect(baseCss).toContain('.home-tile--feature');
 });
