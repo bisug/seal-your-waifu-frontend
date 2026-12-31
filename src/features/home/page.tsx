@@ -1,4 +1,5 @@
 import { ProgressBar } from "../../shared/ui/common.tsx";
+import { Button } from "../../shared/ui/primitives.tsx";
 import {
   FALLBACK_IMAGE,
   cdnUrl,
@@ -100,22 +101,14 @@ export function ProfilePage({
             label={`Level ${level} progress`}
           />
           <div className="home-hero-actions">
-            <button
-              type="button"
-              className="button"
-              onClick={() => onNavigate("incubation")}
-            >
+            <Button onClick={() => onNavigate("incubation")}>
               {readyEggs > 0
                 ? `Hatch ${readyEggs} ready egg${readyEggs > 1 ? "s" : ""}`
                 : "Open incubation"}
-            </button>
-            <button
-              type="button"
-              className="button button--ghost"
-              onClick={() => onNavigate("gallery")}
-            >
+            </Button>
+            <Button variant="ghost" onClick={() => onNavigate("gallery")}>
               Browse gallery
-            </button>
+            </Button>
           </div>
         </div>
       </header>

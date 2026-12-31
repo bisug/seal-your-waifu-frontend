@@ -7,6 +7,12 @@ import {
   LoadingGrid,
 } from "../../entities/character/ui/cards.tsx";
 import { showCharacterPreview } from "../../entities/character/ui/character-preview.tsx";
+import {
+  Button,
+  Icon,
+  Select,
+  TextInput,
+} from "../../shared/ui/primitives.tsx";
 
 const SORTS = [
   ["numeric_asc", "ID ascending"],
@@ -52,15 +58,13 @@ export function GalleryPage() {
             grid.refresh();
           }}
         >
-          <svg aria-hidden="true">
-            <use href="#i-refresh"></use>
-          </svg>
+          <Icon name="i-refresh" />
         </button>
       </header>
       <div className="filter-panel">
         <label className="search-field">
           <span className="visually-hidden">Search characters</span>
-          <input
+          <TextInput
             type="search"
             placeholder="Search characters..."
             value={state.search}
@@ -71,7 +75,7 @@ export function GalleryPage() {
         <div className="filter-row">
           <label>
             <span className="visually-hidden">Sort order</span>
-            <select
+            <Select
               data-field="sort"
               value={sort}
               onChange={(e) => {
@@ -84,7 +88,7 @@ export function GalleryPage() {
                   {label}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         </div>
       </div>
@@ -101,16 +105,15 @@ export function GalleryPage() {
             Try a different name or clear the current search.
           </p>
           {state.search ? (
-            <button
-              type="button"
-              className="button button--ghost"
+            <Button
+              variant="ghost"
               onClick={() => {
                 grid.setSearch("");
                 tgSelection();
               }}
             >
               Clear search
-            </button>
+            </Button>
           ) : null}
         </div>
       ) : null}
