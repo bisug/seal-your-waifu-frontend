@@ -614,7 +614,7 @@ export default function App() {
             <BouncyAccordion
               defaultValue={
                 DRAWER_GROUPS.find((g) =>
-                  g.items.some(([tab]) => tab === route.tab),
+                  g.items.some((item) => item[0] === route.tab),
                 )?.label ??
                 DRAWER_GROUPS[0]?.label ??
                 null

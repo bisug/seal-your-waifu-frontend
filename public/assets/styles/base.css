@@ -1300,3 +1300,41 @@ input[type='checkbox'] { inline-size: 1.25rem; block-size: 1.25rem; accent-color
 .ui-accordion-content { color: var(--color-text-secondary); font-size: var(--type-caption-size); }
 .drawer-accordion .drawer-group-links { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .drawer-accordion .ui-accordion-content { padding-top: 2px; }
+
+/* Card / Checkbox / Switch (local primitives) */
+.ui-card { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-lg); border: 1px solid var(--color-border); color: var(--color-text-primary); transition: border-color var(--dur-mid) var(--ease-standard), box-shadow var(--dur-mid) var(--ease-standard), background-color var(--dur-mid) var(--ease-standard), transform var(--dur-fast) var(--ease-standard); }
+.ui-card--outlined { background: var(--color-surface); }
+.ui-card--muted { background: color-mix(in srgb, var(--color-surface-muted) 80%, transparent); border-color: transparent; }
+.ui-card--default { gap: 16px; padding-block: 16px; }
+.ui-card--compact { gap: 12px; padding-block: 12px; }
+.ui-card-pad--default { padding-inline: 16px; }
+.ui-card-pad--compact { padding-inline: 12px; }
+.ui-card-header { display: grid; gap: 6px; align-items: start; grid-template-columns: 1fr auto; }
+.ui-card-header:not(:has([data-slot="card-action"])) { grid-template-columns: 1fr; }
+.ui-card-title { font-size: var(--type-body-size); line-height: 1.35; font-weight: 600; margin: 0; }
+.ui-card-description { margin: 0; font-size: var(--type-caption-size); line-height: 1.45; color: var(--color-text-secondary); }
+.ui-card-action { grid-column: 2; grid-row: 1 / span 2; align-self: start; justify-self: end; display: flex; align-items: center; }
+.ui-card-content { font-size: var(--type-caption-size); }
+.ui-card-footer { display: flex; align-items: center; gap: 8px; }
+.ui-card--interactive { cursor: pointer; }
+.ui-card--interactive:hover { border-color: var(--color-border-strong); }
+.ui-card--interactive:active { transform: scale(0.995); }
+.ui-card--interactive:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.ui-card--selected { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent); }
+.ui-card-target::after { content: ""; position: absolute; inset: 0; }
+
+.ui-check { display: inline-flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.ui-check.is-disabled { cursor: not-allowed; opacity: .6; }
+.ui-check-box { inline-size: 20px; block-size: 20px; min-inline-size: 20px; border-radius: 6px; border: 2px solid var(--color-border-strong); background: var(--color-surface); color: #fff; display: inline-grid; place-items: center; padding: 0; transition: all var(--dur-fast) var(--ease-standard); }
+.ui-check-box.is-on { background: var(--color-accent); border-color: var(--color-accent); }
+.ui-check-mark { font-size: 12px; line-height: 1; font-weight: 700; }
+.ui-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ui-check-label { font-size: var(--type-caption-size); color: var(--color-text-primary); line-height: 1.3; }
+.ui-check-desc { font-size: 12px; color: var(--color-text-secondary); }
+
+.ui-switch-wrap { display: inline-flex; align-items: center; gap: 10px; }
+.ui-switch { inline-size: 44px; block-size: 26px; border-radius: 999px; border: 1px solid var(--color-border-strong); background: var(--color-surface-muted); padding: 2px; display: inline-flex; align-items: center; justify-content: flex-start; transition: all var(--dur-mid) var(--ease-standard); cursor: pointer; }
+.ui-switch.is-on { background: var(--color-accent); border-color: var(--color-accent); justify-content: flex-end; }
+.ui-switch:disabled { opacity: .6; cursor: not-allowed; }
+.ui-switch-thumb { inline-size: 20px; block-size: 20px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-1); transition: transform var(--dur-mid) var(--ease-standard); }
+.ui-switch-label { font-size: var(--type-caption-size); color: var(--color-text-primary); cursor: pointer; }
