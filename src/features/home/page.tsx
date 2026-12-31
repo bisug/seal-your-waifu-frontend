@@ -1,4 +1,4 @@
-import { ProgressBar } from "../../shared/ui/common.tsx";
+﻿import { ProgressBar } from "../../shared/ui/common.tsx";
 import { Button, Icon } from "../../shared/ui/primitives.tsx";
 import {
   FALLBACK_IMAGE,
@@ -21,6 +21,13 @@ const QUICK_ACTIONS = [
   ["trading", "Trading", "Swap characters", "i-swap"],
   ["shop", "Market", "Buy with Coins", "i-store"],
   ["leaderboard", "Leaderboard", "Top collectors", "i-trophy"],
+] as const;
+
+const HERO_ACTIONS = [
+  ["incubation", "Incubate", "i-egg"],
+  ["gallery", "Gallery", "i-grid"],
+  ["shop", "Market", "i-store"],
+  ["quests", "Tasks", "i-list"],
 ] as const;
 
 export function ProfilePage({
@@ -73,44 +80,72 @@ export function ProfilePage({
   return (
     <section className="page-shell home-shell">
       <header className="home-hero">
-        <div className="home-identity">
-          <span className="home-avatar" aria-hidden="true">
-            {user.avatar ? (
-              <img
-                src={user.avatar}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-              />
-            ) : (
-              initial
-            )}
-          </span>
-          <div className="home-identity-text">
-            <p className="home-kicker">{title}</p>
-            <h1 className="page-title home-name">Hello, {name}</h1>
-            <p className="home-meta">{meta}</p>
+        <div className="home-hero-top">
+          <div className="home-identity">
+            <span className="home-avatar" aria-hidden="true">
+              {user.avatar ? (
+                <img
+                  src={user.avatar}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                initial
+              )}
+            </span>
+            <div className="home-identity-text">
+              <p className="home-kicker">{title}</p>
+              <h1 className="page-title home-name">Hello, {name}</h1>
+              <p className="home-meta">{meta}</p>
+            </div>
+          </div>
+          <div className="home-hero-rank">
+            <span className="home-tile-label">Rank</span>
+            <strong className="home-rank-value font-mono">{rank}</strong>
           </div>
         </div>
+
+        <div className="home-balance">
+          <p className="home-tile-label">Coins balance</p>
+          <p className="home-balance-value font-mono">
+            {formatNumber(user.balance ?? 0)}
+          </p>
+          <p className="home-tile-hint">Earned from hunts and tasks</p>
+        </div>
+
         <div className="home-hero-progress">
-          <p className="page-kicker">Collector record</p>
           <ProgressBar
             current={xpCurrent}
             total={xpNeeded}
             label={`Level ${level} progress`}
           />
-          <div className="home-hero-actions">
+        </div>
+
+        <div className="home-hero-actions">
+          {HERO_ACTIONS.map(([tab, label, icon]) => (
+            <button
+              type="button"
+              className="home-hero-action"
+              key={tab}
+              onClick={() => onNavigate(tab)}
+            >
+              <span className="home-hero-action-icon" aria-hidden="true">
+                <Icon name={icon} />
+              </span>
+              <span className="home-hero-action-label">{label}</span>
+            </button>
+          ))}
+        </div>
+
+        {readyEggs > 0 ? (
+          <div className="home-hero-cta">
             <Button onClick={() => onNavigate("incubation")}>
-              {readyEggs > 0
-                ? `Hatch ${readyEggs} ready egg${readyEggs > 1 ? "s" : ""}`
-                : "Open incubation"}
-            </Button>
-            <Button variant="ghost" onClick={() => onNavigate("gallery")}>
-              Browse gallery
+              {`Hatch ${readyEggs} ready egg${readyEggs > 1 ? "s" : ""}`}
             </Button>
           </div>
-        </div>
+        ) : null}
       </header>
 
       <h2 className="section-title">At a glance</h2>

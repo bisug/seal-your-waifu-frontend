@@ -1,6 +1,7 @@
 ﻿import {
   cloneElement,
   createContext,
+  useCallback,
   isValidElement,
   useContext,
   useEffect,
@@ -40,10 +41,13 @@ export function CenterMorphModal({
   const id = useId();
   const [internal, setInternal] = useState(defaultOpen);
   const open = controlled ?? internal;
-  const setOpen = (next: boolean) => {
-    if (controlled === undefined) setInternal(next);
-    onOpenChange?.(next);
-  };
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (controlled === undefined) setInternal(next);
+      onOpenChange?.(next);
+    },
+    [controlled, onOpenChange],
+  );
   const value = useMemo(
     () => ({
       open,
@@ -51,7 +55,7 @@ export function CenterMorphModal({
       triggerId: `${id}-trigger`,
       contentId: `${id}-content`,
     }),
-    [open, id],
+    [open, setOpen, id],
   );
   return <ModalCtx.Provider value={value}>{children}</ModalCtx.Provider>;
 }

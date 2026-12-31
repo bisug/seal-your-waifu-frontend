@@ -11,6 +11,7 @@ import { showConfirm, showToast } from "../../shared/ui/feedback.ts";
 import { ErrorState } from "../../entities/character/ui/cards.tsx";
 import { ProgressBar, SectionHeader } from "../../shared/ui/common.tsx";
 import { formatNumber } from "../../shared/lib/utils.ts";
+import { Tabs, TabsList, TabsTrigger } from "../../shared/ui/tabs.tsx";
 
 const TIERS = ["free", "premium", "elite"] as const;
 const EGG_LABELS: Record<number, string> = {
@@ -43,6 +44,7 @@ function bankSummary(bank: any = {}) {
 export function PassPage({ context: _context }: { context?: any }) {
   const { data, error, refresh } = useResource<any>("/pass_data");
   const [busy, setBusy] = useState<string | null>(null);
+  const [tierView, setTierView] = useState<string | null>(null);
 
   async function refreshAll() {
     invalidateQueries(["/pass_data", "/me"]);
@@ -192,6 +194,7 @@ export function PassPage({ context: _context }: { context?: any }) {
   const next =
     current === "free" ? "premium" : current === "premium" ? "elite" : null;
   const bank = bankSummary(data.pass_bank);
+  const viewTier = tierView ?? current;
 
   return (
     <section className="page-shell page-shell--narrow">
@@ -304,12 +307,23 @@ export function PassPage({ context: _context }: { context?: any }) {
           </button>
         ) : null}
       </div>
+
+      <Tabs value={viewTier} onValueChange={setTierView}>
+        <TabsList aria-label="Reward tier preview">
+          {TIERS.map((tier) => (
+            <TabsTrigger key={tier} value={tier}>
+              {tier[0].toUpperCase() + tier.slice(1)}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+
       <div className="milestone-list">
         {milestones.map((value: number) => {
           const done = claimed.includes(value);
           const canClaim = level >= value && !done;
           const reward = data.tracks?.[value]
-            ? rewardLabel(data.tracks[value], current)
+            ? rewardLabel(data.tracks[value], viewTier)
             : "Level reward";
           return (
             <div

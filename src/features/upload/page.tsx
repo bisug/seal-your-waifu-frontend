@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { apiFetch, getErrorMessage } from "../../shared/api/client.ts";
 import { refreshUser } from "../../shared/auth/session.ts";
 import { tgSelection } from "../../shared/telegram/mini-app.ts";
 import { showToast } from "../../shared/ui/feedback.ts";
 import { SectionHeader } from "../../shared/ui/common.tsx";
+import { FileUpload } from "../../shared/ui/file-upload.tsx";
 
 const initial = { name: "", anime: "" };
 
@@ -18,6 +19,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
   const [mediaUrl, setMediaUrl] = useState("");
   const [mediaData, setMediaData] = useState<string | null>(null);
   const [filename, setFilename] = useState<string | null>(null);
+  const [fileSize, setFileSize] = useState<number | null>(null);
   const [rights, setRights] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [malQuery, setMalQuery] = useState("");
@@ -81,6 +83,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
       await refreshUser().catch(() => {});
       setMediaData(null);
       setFilename(null);
+      setFileSize(null);
       setMediaUrl("");
       setCharacter({ ...initial });
       setRights(false);
@@ -142,6 +145,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
     reader.onload = () => {
       setMediaData(String(reader.result || ""));
       setFilename(file.name);
+      setFileSize(file.size);
     };
     reader.readAsDataURL(file);
   }
@@ -165,6 +169,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
                 setSource("file");
                 setMediaData(null);
                 setFilename(null);
+                setFileSize(null);
                 setMediaUrl("");
               }}
             >
@@ -179,6 +184,7 @@ export function UploadPage({ context: _context }: { context?: any }) {
                 setSource("url");
                 setMediaData(null);
                 setFilename(null);
+                setFileSize(null);
                 setMediaUrl("");
               }}
             >
@@ -186,18 +192,20 @@ export function UploadPage({ context: _context }: { context?: any }) {
             </button>
           </div>
           {source === "file" ? (
-            <label className="dropzone">
-              <input
-                type="file"
-                accept="image/*,video/mp4,video/webm"
-                data-field="file"
-                onChange={(e) => {
-                  onFileChange(e.target.files?.[0]);
-                  e.target.value = "";
-                }}
-              />
-              <span>{filename || `Select file (Max ${maxMb}MB)`}</span>
-            </label>
+            <FileUpload
+              accept="image/*,video/mp4,video/webm"
+              maxSizeBytes={maxMb * 1024 * 1024}
+              fileName={filename}
+              fileSize={fileSize}
+              title="Drop character media here"
+              description="Image, MP4 or WebM"
+              onFile={(file) => onFileChange(file)}
+              onClear={() => {
+                setMediaData(null);
+                setFilename(null);
+                setFileSize(null);
+              }}
+            />
           ) : (
             <label className="form-field">
               <span>Remote URL</span>

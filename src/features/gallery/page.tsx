@@ -7,12 +7,8 @@ import {
   LoadingGrid,
 } from "../../entities/character/ui/cards.tsx";
 import { showCharacterPreview } from "../../entities/character/ui/character-preview.tsx";
-import {
-  Button,
-  Icon,
-  Select,
-  TextInput,
-} from "../../shared/ui/primitives.tsx";
+import { Button, Icon, Select } from "../../shared/ui/primitives.tsx";
+import { MorphingSearch } from "../../shared/ui/morphing-search.tsx";
 
 const SORTS = [
   ["numeric_asc", "ID ascending"],
@@ -62,16 +58,13 @@ export function GalleryPage() {
         </button>
       </header>
       <div className="filter-panel">
-        <label className="search-field">
-          <span className="visually-hidden">Search characters</span>
-          <TextInput
-            type="search"
-            placeholder="Search characters..."
-            value={state.search}
-            data-field="search"
-            onChange={(e) => grid.setSearch(e.target.value)}
-          />
-        </label>
+        <MorphingSearch
+          value={state.search}
+          onValueChange={(v) => grid.setSearch(v)}
+          placeholder="Search characters..."
+          items={[]}
+          className="gallery-msearch"
+        />
         <div className="filter-row">
           <label>
             <span className="visually-hidden">Sort order</span>

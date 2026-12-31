@@ -9,6 +9,15 @@ import { useResource } from "../../shared/api/use-resource.ts";
 import { tgSelection } from "../../shared/telegram/mini-app.ts";
 import { ErrorState } from "../../entities/character/ui/cards.tsx";
 import { formatNumber } from "../../shared/lib/utils.ts";
+import {
+  Table,
+  TableWrap,
+  TBody,
+  TD,
+  TH,
+  THead,
+  TR,
+} from "../../shared/ui/table.tsx";
 
 const METRICS = [
   ["harem", "Archive"],
@@ -124,6 +133,7 @@ export function LeaderboardPage({ context }: { context: any }) {
   }, [metric, refresh]);
 
   const rows = (data ?? []).slice(0, visible);
+  const metricLabel = METRICS.find(([id]) => id === metric)?.[1] ?? "Score";
 
   if (error && !data)
     return (
@@ -171,20 +181,42 @@ export function LeaderboardPage({ context }: { context: any }) {
       {!data && !error ? (
         <p className="empty-message">Loading rankings...</p>
       ) : rows.length ? (
-        <ol className="leaderboard">
-          {rows.map((entry: any, index: number) => (
-            <li
-              className={`leader-row ${String(entry.id) === String(user?.id) ? "leader-row--me" : ""}`}
-              key={String(entry.id ?? index)}
-            >
-              <span className="rank font-mono">{entry.rank ?? index + 1}</span>
-              <span className="leader-name">{displayName(entry, index)}</span>
-              <strong className="font-mono">
-                {formatNumber(entry.value ?? 0)}
-              </strong>
-            </li>
-          ))}
-        </ol>
+        <TableWrap className="leaderboard-table">
+          <Table aria-label="Leaderboard rankings">
+            <THead>
+              <TR>
+                <TH className="is-center" style={{ width: 72 }}>
+                  Rank
+                </TH>
+                <TH>Operator</TH>
+                <TH className="is-right">{metricLabel}</TH>
+              </TR>
+            </THead>
+            <TBody>
+              {rows.map((entry: any, index: number) => {
+                const me = String(entry.id) === String(user?.id);
+                return (
+                  <TR
+                    key={String(entry.id ?? index)}
+                    className={me ? "is-me" : ""}
+                  >
+                    <TD className="is-center is-muted font-mono">
+                      {entry.rank ?? index + 1}
+                    </TD>
+                    <TD className="is-strong">
+                      <span className="leader-name">
+                        {displayName(entry, index)}
+                      </span>
+                    </TD>
+                    <TD className="is-right font-mono">
+                      {formatNumber(entry.value ?? 0)}
+                    </TD>
+                  </TR>
+                );
+              })}
+            </TBody>
+          </Table>
+        </TableWrap>
       ) : (
         <p className="empty-message">No rankings yet.</p>
       )}
