@@ -2,6 +2,15 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ios: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 180ms;
+  --dur-med: 280ms;
+  --dur-slow: 420ms;
+}
+
 html,
 body { margin: 0; padding: 0; block-size: 100%; }
 
@@ -47,8 +56,10 @@ a {
 
 @media (prefers-reduced-motion: no-preference) {
   button,
-  a {
-    transition: color 0.14s ease-out, background-color 0.14s ease-out, border-color 0.14s ease-out, opacity 0.14s ease-out, transform 0.1s ease-out;
+  a,
+  input,
+  select {
+    transition: color var(--dur-fast) var(--ease-ios), background-color var(--dur-fast) var(--ease-ios), border-color var(--dur-fast) var(--ease-ios), opacity var(--dur-fast) var(--ease-ios), transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-ios);
   }
 }
 
@@ -89,10 +100,22 @@ h1[tabindex='-1']:focus { outline: none; }
   .segmented button:hover,
   .chip:hover { background: var(--tint); }
   .trade-thumb:hover,
-  .char-card:hover,
   .poke-card:hover { transform: translateY(-2px); border-color: var(--color-border-strong); }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .button:active:not(:disabled),
+  .icon-button:active:not(:disabled),
+  .nav-item:active,
+  .home-action:active,
+  .char-card:active,
+  .poke-card:active,
+  .egg-card:active,
+  .drawer-links button:active,
+  .segmented button:active {
+    transform: scale(0.98);
+  }
+}
 .icon-button:active,
 .nav-item:active,
 .segmented button:active { background: var(--tint); }
@@ -531,12 +554,12 @@ h1[tabindex='-1']:focus { outline: none; }
   font-weight: 600;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .button { transition: background-color 0.14s ease-out, border-color 0.14s ease-out, color 0.14s ease-out, opacity 0.14s ease-out; }
+  .button { transition: background-color var(--dur-fast) var(--ease-ios), border-color var(--dur-fast) var(--ease-ios), color var(--dur-fast) var(--ease-ios), opacity var(--dur-fast) var(--ease-ios), transform var(--dur-fast) var(--ease-spring); }
 }
 
 .button svg { inline-size: var(--icon-size); block-size: var(--icon-size); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
 .button:hover:not(:disabled) { background: var(--color-accent-hover); }
-.button:active:not(:disabled) { opacity: 0.92; }
+.button:active:not(:disabled) { opacity: 0.96; }
 .button:disabled { opacity: 0.45; }
 .button--ghost { background: transparent; color: var(--color-text-primary); border-color: var(--color-border-strong); }
 .button--ghost:hover:not(:disabled) { background: var(--color-surface-raised); border-color: var(--color-border-strong); }
@@ -680,26 +703,36 @@ dialog h2 { margin-block-start: 0; font-family: var(--font-display); }
 .drawer-links button[aria-current='page'] .drawer-link-hint { color: var(--color-text-secondary); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .Drawer[open] { animation: drawer-in 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-  @starting-style { .Drawer[open] { transform: translateX(100%); } }
-  .toast { animation: toast-in 0.18s ease-out; }
-  @starting-style { .toast:popover-open { opacity: 0; transform: translateY(0.5rem); } }
-  #confirm-dialog[open] { animation: dialog-in 0.18s ease-out; }
-  @starting-style { #confirm-dialog[open] { opacity: 0; transform: translateY(0.5rem) scale(0.98); } }
+  .Drawer[open] { animation: drawer-in var(--dur-slow) var(--ease-out); }
+  .Drawer[open]::backdrop { animation: fade-in var(--dur-med) var(--ease-ios); }
+  @starting-style { .Drawer[open] { transform: translateX(24px); opacity: 0.96; } }
+  @starting-style { .Drawer[open]::backdrop { opacity: 0; } }
+  .toast { animation: toast-in var(--dur-med) var(--ease-out); }
+  @starting-style { .toast:popover-open { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  #confirm-dialog[open],
+  #character-preview[open],
+  #pokemon-detail[open] { animation: dialog-in var(--dur-med) var(--ease-out); }
+  #confirm-dialog[open]::backdrop,
+  #character-preview[open]::backdrop,
+  #pokemon-detail[open]::backdrop { animation: fade-in var(--dur-med) var(--ease-ios); }
+  @starting-style { #confirm-dialog[open], #character-preview[open], #pokemon-detail[open] { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  @starting-style { #confirm-dialog[open]::backdrop, #character-preview[open]::backdrop, #pokemon-detail[open]::backdrop { opacity: 0; } }
 }
-@keyframes drawer-in { from { transform: translateX(100%); } }
 
 #page-root > section { view-transition-name: page; }
 ::view-transition-old(page),
-::view-transition-new(page) { animation-duration: 0.18s; animation-timing-function: ease-out; }
+::view-transition-new(page) { animation-duration: var(--dur-med); animation-timing-function: var(--ease-out); }
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(page) { animation-name: page-out; animation-duration: 0.14s; }
-  ::view-transition-new(page) { animation-name: page-in; animation-duration: 0.2s; }
+  ::view-transition-old(page) { animation-name: page-out; animation-duration: 160ms; }
+  ::view-transition-new(page) { animation-name: page-in; animation-duration: var(--dur-med); }
 }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawer-in { from { transform: translateX(24px); opacity: 0.96; } to { transform: translateX(0); opacity: 1; } }
 @keyframes page-out { to { opacity: 0; transform: translateY(-4px); } }
-@keyframes page-in { from { opacity: 0; transform: translateY(4px); } }
-@keyframes toast-in { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: translateY(0); } }
-@keyframes dialog-in { from { opacity: 0; transform: translateY(0.5rem) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 .loading-page {
   display: grid;
@@ -787,9 +820,11 @@ input[type='checkbox'] { inline-size: 1.25rem; block-size: 1.25rem; accent-color
   contain-intrinsic-size: auto 14rem;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .char-card { transition: border-color 0.14s ease-out, background-color 0.14s ease-out; }
+  .char-card { transition: border-color var(--dur-fast) var(--ease-ios), background-color var(--dur-fast) var(--ease-ios), transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-med) var(--ease-ios); }
 }
-.char-card:hover { border-color: var(--color-border-strong); }
+@media (hover: hover) {
+  .char-card:hover { border-color: var(--color-border-strong); transform: translateY(-2px); box-shadow: var(--shadow-1); }
+}
 .char-frame {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -1000,7 +1035,7 @@ input[type='checkbox'] { inline-size: 1.25rem; block-size: 1.25rem; accent-color
 .progress { display: grid; gap: 0.4rem; inline-size: 100%; }
 .progress-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: var(--type-caption-size); color: var(--color-text-secondary); }
 .progress-track { block-size: 0.5rem; border-radius: 999px; background: var(--color-surface-raised); overflow: hidden; }
-.progress-track > span { display: block; block-size: 100%; border-radius: inherit; background: var(--accent); }
+.progress-track > span { display: block; block-size: 100%; border-radius: inherit; background: var(--accent); transition: inline-size var(--dur-med) var(--ease-out); }
 
 .quest-group { margin-block-start: 1.5rem; }
 .group-head { display: flex; align-items: center; justify-content: space-between; margin-block-end: var(--space-2); }
@@ -1080,7 +1115,7 @@ input[type='checkbox'] { inline-size: 1.25rem; block-size: 1.25rem; accent-color
 .egg-tier { flex: none; padding: 0.1rem 0.45rem; border: 1px solid color-mix(in oklab, var(--tier-color, var(--line)) 45%, var(--line)); border-radius: 999px; background: color-mix(in oklab, var(--tier-color, var(--surface-raised)) 12%, var(--surface-raised)); color: var(--tier-color, var(--muted-strong)); font-size: 0.8125rem; font-weight: 600; }
 .egg-progress { display: grid; gap: 0.3rem; }
 .egg-progress-track { block-size: 0.5rem; border-radius: 999px; background: var(--color-surface-raised); overflow: hidden; }
-.egg-progress-track > span { display: block; block-size: 100%; border-radius: inherit; background: var(--accent); transform-origin: left center; }
+.egg-progress-track > span { display: block; block-size: 100%; border-radius: inherit; background: var(--accent); transform-origin: left center; transition: transform var(--dur-med) var(--ease-out); }
 .egg-progress-meta { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--color-text-secondary); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
 .fusion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-1); margin-block-start: 0.75rem; }
