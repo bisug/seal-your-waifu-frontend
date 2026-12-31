@@ -167,7 +167,11 @@ export function PassPage({ context: _context }: { context?: any }) {
   if (!data) {
     return (
       <section className="page-shell page-shell--narrow">
-        <SectionHeader title="Season Pass" description="Loading..." />
+        <SectionHeader
+          title="Season Pass"
+          description="Loading season pass..."
+        />
+        <p className="empty-message">Loading...</p>
       </section>
     );
   }

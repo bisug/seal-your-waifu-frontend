@@ -168,20 +168,26 @@ export function LeaderboardPage({ context }: { context: any }) {
           </button>
         ))}
       </div>
-      <ol className="leaderboard">
-        {rows.map((entry: any, index: number) => (
-          <li
-            className={`leader-row ${String(entry.id) === String(user?.id) ? "leader-row--me" : ""}`}
-            key={String(entry.id ?? index)}
-          >
-            <span className="rank font-mono">{entry.rank ?? index + 1}</span>
-            <span className="leader-name">{displayName(entry, index)}</span>
-            <strong className="font-mono">
-              {formatNumber(entry.value ?? 0)}
-            </strong>
-          </li>
-        ))}
-      </ol>
+      {!data && !error ? (
+        <p className="empty-message">Loading rankings...</p>
+      ) : rows.length ? (
+        <ol className="leaderboard">
+          {rows.map((entry: any, index: number) => (
+            <li
+              className={`leader-row ${String(entry.id) === String(user?.id) ? "leader-row--me" : ""}`}
+              key={String(entry.id ?? index)}
+            >
+              <span className="rank font-mono">{entry.rank ?? index + 1}</span>
+              <span className="leader-name">{displayName(entry, index)}</span>
+              <strong className="font-mono">
+                {formatNumber(entry.value ?? 0)}
+              </strong>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="empty-message">No rankings yet.</p>
+      )}
       {(data?.length ?? 0) > visible ? (
         <button
           type="button"

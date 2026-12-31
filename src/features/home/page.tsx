@@ -154,13 +154,6 @@ export function ProfilePage({
             label={`${percent}% complete`}
             showValue={false}
           />
-          <button
-            type="button"
-            className="home-link"
-            onClick={() => onNavigate("gallery")}
-          >
-            Browse gallery
-          </button>
         </article>
 
         <article className="home-tile home-tile--full">

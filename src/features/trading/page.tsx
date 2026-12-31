@@ -29,17 +29,9 @@ function Thumb({
   onClick?: () => void;
 }) {
   const src = getCharacterImageUrl(character) || FALLBACK_IMAGE;
-  const props: any = {
-    type: "button",
-    className: `trade-thumb ${selected ? "trade-thumb--selected" : ""}`,
-    onClick,
-  };
-  if (action && id) props[`data-${action}`] = id;
-  // React doesn't support dynamic data-* via spread name nicely; handle known cases.
-  if (action === "their-pick") props["data-their-pick"] = id;
-  if (action === "my-pick") props["data-my-pick"] = id;
-  return (
-    <button {...props}>
+  const className = `trade-thumb ${selected ? "trade-thumb--selected" : ""}`;
+  const content = (
+    <>
       <img
         src={src}
         alt=""
@@ -52,8 +44,18 @@ function Thumb({
         }}
       />
       <span className="trade-thumb-name">{character?.name ?? "Unknown"}</span>
-    </button>
+    </>
   );
+  if (!onClick)
+    return (
+      <div className={className} aria-label={character?.name ?? "Character"}>
+        {content}
+      </div>
+    );
+  const props: any = { type: "button", className, onClick };
+  if (action === "their-pick") props["data-their-pick"] = id;
+  if (action === "my-pick") props["data-my-pick"] = id;
+  return <button {...props}>{content}</button>;
 }
 
 export function TradingPage({ context }: { context: any }) {
@@ -239,6 +241,7 @@ export function TradingPage({ context }: { context: any }) {
                 type="button"
                 className="button button--small"
                 data-action="load-target"
+                disabled={!targetId.trim() || busy === "load-target"}
                 onClick={() => void loadTarget()}
               >
                 {busy === "load-target" ? "Loading..." : "Load"}
@@ -259,19 +262,27 @@ export function TradingPage({ context }: { context: any }) {
               />
             </label>
             <div className="trade-grid">
-              {targets.map((char) => (
-                <Thumb
-                  key={String(char.id)}
-                  character={char}
-                  selected={theirPick === String(char.id)}
-                  action="their-pick"
-                  id={String(char.id)}
-                  onClick={() => {
-                    tgSelection();
-                    setTheirPick(String(char.id));
-                  }}
-                />
-              ))}
+              {targets.length ? (
+                targets.map((char) => (
+                  <Thumb
+                    key={String(char.id)}
+                    character={char}
+                    selected={theirPick === String(char.id)}
+                    action="their-pick"
+                    id={String(char.id)}
+                    onClick={() => {
+                      tgSelection();
+                      setTheirPick(String(char.id));
+                    }}
+                  />
+                ))
+              ) : (
+                <p className="empty-message">
+                  {targetChars.length
+                    ? "No match."
+                    : "Load a player to see their characters."}
+                </p>
+              )}
             </div>
           </section>
 
@@ -288,19 +299,25 @@ export function TradingPage({ context }: { context: any }) {
               />
             </label>
             <div className="trade-grid">
-              {mine.map((char) => (
-                <Thumb
-                  key={String(char.id)}
-                  character={char}
-                  selected={myPick === String(char.id)}
-                  action="my-pick"
-                  id={String(char.id)}
-                  onClick={() => {
-                    tgSelection();
-                    setMyPick(String(char.id));
-                  }}
-                />
-              ))}
+              {mine.length ? (
+                mine.map((char) => (
+                  <Thumb
+                    key={String(char.id)}
+                    character={char}
+                    selected={myPick === String(char.id)}
+                    action="my-pick"
+                    id={String(char.id)}
+                    onClick={() => {
+                      tgSelection();
+                      setMyPick(String(char.id));
+                    }}
+                  />
+                ))
+              ) : (
+                <p className="empty-message">
+                  {myChars.length ? "No match." : "No characters to offer."}
+                </p>
+              )}
             </div>
           </section>
 

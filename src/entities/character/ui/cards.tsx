@@ -25,11 +25,10 @@ function CharacterCard({
   const soldOut = isSoldOut(character);
   const count = Number(character.count ?? 0);
   const price = Number(character.price ?? 0);
-  const feature = index % 5 === 0;
   return (
     <button
       type="button"
-      className={`char-card ${feature ? "char-card--feature" : ""} ${soldOut ? "char-card--sold" : ""}`}
+      className={`char-card ${soldOut ? "char-card--sold" : ""}`}
       data-char-id={id}
       onClick={() => id && onOpen(id)}
     >
@@ -181,7 +180,7 @@ function PokemonCard({
           <span className="poke-level">
             <span>
               Lv.{level}
-              {owned ? <> · {xpPercent}%</> : null}
+              {owned ? <> ? {xpPercent}%</> : null}
             </span>
             {owned ? (
               <span className="poke-xp" aria-hidden="true">
@@ -228,16 +227,6 @@ export function LoadingGrid({
         <article className="skeleton-card skeleton-card--square" key={index}>
           <span className="skeleton-media"></span>
           <span className="skeleton-line skeleton-line--short"></span>
-        </article>
-      );
-    if (index % 5 === 0)
-      return (
-        <article className="skeleton-card skeleton-card--feature" key={index}>
-          <span className="skeleton-media"></span>
-          <span className="skeleton-copy">
-            <span className="skeleton-line"></span>
-            <span className="skeleton-line skeleton-line--short"></span>
-          </span>
         </article>
       );
     return (

@@ -374,10 +374,10 @@ export function HatcheryPage({ context }: { context?: any }) {
     );
   }
 
+  const incubatableFresh = fresh.filter((egg: any) => !egg.is_corrupted);
   const fusionGroups = FUSE_TIERS.map((tier) => ({
     tier,
-    count: fresh.filter((egg: any) => egg.tier === tier && !egg.is_corrupted)
-      .length,
+    count: incubatableFresh.filter((egg: any) => egg.tier === tier).length,
     next: NEXT_TIER[tier],
   })).filter((group) => group.count > 0);
 
@@ -432,7 +432,7 @@ export function HatcheryPage({ context }: { context?: any }) {
           <StatTile label="Fresh" value={fresh.length} />
           <StatTile label="Free slots" value={slots} />
         </div>
-        {ready.length || (slots && fresh.length) ? (
+        {ready.length || (slots && incubatableFresh.length) ? (
           <div className="button-row">
             {ready.length ? (
               <button
@@ -442,23 +442,22 @@ export function HatcheryPage({ context }: { context?: any }) {
                 disabled={Boolean(busy)}
                 onClick={() => void hatchAll(ready)}
               >
-                Hatch all ({ready.length})
+                {busy === "hatch-all"
+                  ? "Hatching..."
+                  : `Hatch all (${ready.length})`}
               </button>
             ) : null}
-            {slots && fresh.length ? (
+            {slots && incubatableFresh.length ? (
               <button
                 type="button"
                 className="button button--ghost"
                 data-action="auto-incubate"
                 disabled={Boolean(busy)}
-                onClick={() =>
-                  void autoIncubate(
-                    fresh.filter((egg: any) => !egg.is_corrupted),
-                    slots,
-                  )
-                }
+                onClick={() => void autoIncubate(incubatableFresh, slots)}
               >
-                Auto incubate
+                {busy === "auto-incubate"
+                  ? "Incubating..."
+                  : `Auto incubate (${Math.min(slots, incubatableFresh.length)})`}
               </button>
             ) : null}
           </div>

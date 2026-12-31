@@ -94,7 +94,9 @@ export function ReferralsPage({ context }: { context: any }) {
         />
       </div>
       <h2 className="section-title">Referred friends</h2>
-      {referrals.length ? (
+      {list.loading && !list.data ? (
+        <p className="empty-message">Loading referrals...</p>
+      ) : referrals.length ? (
         <ul className="simple-list">
           {referrals.map((ref: any) => (
             <li key={String(ref.referred_id ?? ref.referred_name)}>

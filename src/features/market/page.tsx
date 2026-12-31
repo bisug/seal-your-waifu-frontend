@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch, invalidateQueries } from "../../shared/api/client.ts";
 import { refreshUser } from "../../shared/auth/session.ts";
 import { load } from "../../shared/api/cache.ts";
@@ -38,6 +38,8 @@ export function MarketPage({ context }: { context: any }) {
   const [error, setError] = useState<string | null>(null);
   const [affordableOnly, setAffordableOnly] = useState(false);
   const [now, setNow] = useState(Date.now());
+  const [buyingId, setBuyingId] = useState<string | null>(null);
+  const resetFired = useRef("");
   const user = context?.user;
 
   async function fetchData(force = false) {
@@ -104,6 +106,9 @@ export function MarketPage({ context }: { context: any }) {
   }, [characters, user?.characters, hub?.balance, affordableOnly]);
 
   async function buy(character: any) {
+    const id = String(character?.id ?? "");
+    if (!id || buyingId) return;
+    setBuyingId(id);
     try {
       await apiFetch(`/shop/buy/character/${character.id}`, { method: "POST" });
       invalidateQueries(["/shop", "/me"]);
@@ -114,6 +119,8 @@ export function MarketPage({ context }: { context: any }) {
         cause instanceof Error ? cause.message : "Purchase failed.",
         "error",
       );
+    } finally {
+      setBuyingId(null);
     }
   }
 
@@ -148,8 +155,18 @@ export function MarketPage({ context }: { context: any }) {
     );
   }
 
-  const available = items.filter((c: any) => !c.owned && !isSoldOut(c)).length;
-  const affordable = items.filter(
+  const allBase = (characters || []).map((char) => ({
+    ...char,
+    owned:
+      Number(char.count ?? 0) > 0 ||
+      (user?.characters ?? []).some(
+        (c: any) => String(c.id) === String(char.id),
+      ),
+  }));
+  const available = allBase.filter(
+    (c: any) => !c.owned && !isSoldOut(c),
+  ).length;
+  const affordable = allBase.filter(
     (c: any) => Number(c.price ?? 0) <= Number(hub?.balance ?? 0),
   ).length;
 

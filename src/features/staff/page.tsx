@@ -50,6 +50,8 @@ export function StaffPage() {
       <h2 className="section-title">Team members</h2>
       {error && !data ? (
         <ErrorState message={error} onRetry={() => void refresh(true)} />
+      ) : !data ? (
+        <p className="empty-message">Loading staff...</p>
       ) : staff.length ? (
         <div className="staff-list">
           {staff.map((member: any) => {

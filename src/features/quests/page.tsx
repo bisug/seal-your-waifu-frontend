@@ -181,11 +181,20 @@ export function QuestsPage() {
                           type="button"
                           className="button quest-claim"
                           disabled={
-                            !complete || quest.locked || Boolean(claiming)
+                            !complete ||
+                            quest.locked ||
+                            claiming === quest.id ||
+                            claimingAll
                           }
                           onClick={() => void claim(quest.id)}
                         >
-                          {complete ? "Claim" : "Locked"}
+                          {claiming === quest.id
+                            ? "Claiming..."
+                            : quest.locked
+                              ? "Locked"
+                              : complete
+                                ? "Claim"
+                                : `${formatNumber(quest.progress ?? 0)}/${formatNumber(quest.target ?? 1)}`}
                         </button>
                       )}
                     </div>
@@ -193,7 +202,10 @@ export function QuestsPage() {
                 );
               })
             ) : (
-              <EmptyState title="No missions available" message="" />
+              <EmptyState
+                title="No missions available"
+                message="Check back later for new missions."
+              />
             )}
           </section>
         );
